@@ -156,7 +156,14 @@ EXTRA = {
         'shijianus/moontv-source/main/config-movie.json',
         'shijianus/moontv-source/main/config-variety.json',
     ],
+    'GitHub LunaTV': [
+        'tel9980/LunaTV-config/main/jin18.txt',
+        'qianqikun/LunaTV-config/main/jin18.txt',
+        'AndreFamiglietti/LunaTV-config/main/jin18.txt',
+    ],
     'GitHub TVBox': [
+        'hebijunge/tvbox-config/main/tvbox.json',
+        'zhangxiansheng070422/tvbox-config/main/config.json',
         'jiusanzhou/tvbox/main/tvbox.json', 'kyp126/TVBox/main/vip.json',
         'jinenge/tvbox/main/tvbox.json', 'qist/tvbox/master/0821.json',
         'kjxhb/tvbox/main/tvbox.json', 'qist/tvbox/master/jsm.json',
