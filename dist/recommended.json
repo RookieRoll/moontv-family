@@ -13,10 +13,6 @@
       "name": "360zy.com",
       "api": "https://360zy.com/api.php/provide/vod"
     },
-    "src10ee9009c31a": {
-      "name": "iKun资源",
-      "api": "https://ikunzyapi.com/api.php/provide/vod"
-    },
     "src68dd0e1f2a3e": {
       "name": "caiji.xgzyapi.com",
       "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
@@ -24,6 +20,14 @@
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
+    },
+    "src8e529b20899a": {
+      "name": "暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod"
+    },
+    "src41101a09aaed": {
+      "name": "lzizy8.com",
+      "api": "https://lzizy8.com/api.php/provide/vod"
     }
   },
   "custom_category": []

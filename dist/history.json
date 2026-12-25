@@ -1,5 +1,409 @@
 [
   {
+    "utc": "2026-12-25T01:50:01.110730+00:00",
+    "commit": "ba0b7045cad4315f686680fb9ccc6e9ecd373c86",
+    "discovery": true,
+    "feeds": 40,
+    "candidates": 197,
+    "results": {
+      "通过": 7,
+      "播放清单": 30,
+      "分片响应": 22,
+      "同名同编号去重": 29,
+      "分类": 78,
+      "搜索": 31
+    },
+    "recommended": 7,
+    "checked": 59,
+    "reference": 28,
+    "reference_full": 18,
+    "reference_recommended": 2,
+    "health": {
+      "family3": {
+        "name": "360 资源",
+        "status": "推荐"
+      },
+      "family104": {
+        "name": "api.changzhang.tv",
+        "status": "推荐"
+      },
+      "srce86eec9ebd28": {
+        "name": "360zy.com",
+        "status": "推荐"
+      },
+      "src10ee9009c31a": {
+        "name": "iKun资源",
+        "status": "备用"
+      },
+      "src68dd0e1f2a3e": {
+        "name": "caiji.xgzyapi.com",
+        "status": "推荐"
+      },
+      "srcc60a55964952": {
+        "name": "cdn.dzzyapi.com",
+        "status": "推荐"
+      },
+      "srcb36cb234dc3d": {
+        "name": "爱奇艺",
+        "status": "备用"
+      },
+      "src844abbae184c": {
+        "name": "电影天堂",
+        "status": "备用"
+      },
+      "src1e24f6974f64": {
+        "name": "极速资源",
+        "status": "备用"
+      },
+      "src5ffb6e9a093b": {
+        "name": "魔都资源",
+        "status": "备用"
+      },
+      "srccceade9413d9": {
+        "name": "非凡资源",
+        "status": "备用"
+      },
+      "src8e529b20899a": {
+        "name": "暴风资源",
+        "status": "推荐"
+      },
+      "src5c43ddcfd4d9": {
+        "name": "新浪资源",
+        "status": "备用"
+      },
+      "src6a2f55963674": {
+        "name": "速播资源",
+        "status": "备用"
+      },
+      "src8014a71db8da": {
+        "name": "金鹰点播",
+        "status": "备用"
+      },
+      "srce07039e4e832": {
+        "name": "U酷影视",
+        "status": "备用"
+      },
+      "srcfc4bc5d92b09": {
+        "name": "光速资源",
+        "status": "备用"
+      },
+      "src790172e095ca": {
+        "name": "红牛资源",
+        "status": "备用"
+      },
+      "srcb7990671ab43": {
+        "name": "魔都动漫",
+        "status": "备用"
+      },
+      "src696d3e1521a8": {
+        "name": "如意资源",
+        "status": "备用"
+      },
+      "srcbd3c0500399a": {
+        "name": "豪华资源",
+        "status": "备用"
+      },
+      "src59763684b36e": {
+        "name": "百度云zy",
+        "status": "备用"
+      },
+      "src3d5f0961d868": {
+        "name": "api.ukuapi.com",
+        "status": "备用"
+      },
+      "srcfd46d56492b1": {
+        "name": "api.zeqaht.com",
+        "status": "备用"
+      },
+      "srcd48b3a506f7b": {
+        "name": "cj.ffzyapi.com",
+        "status": "备用"
+      },
+      "srcd3ec72615c7c": {
+        "name": "dd.jzcbed.xyz",
+        "status": "备用"
+      },
+      "src060324185727": {
+        "name": "ffzy5.tv",
+        "status": "备用"
+      },
+      "src74a118661543": {
+        "name": "huyazy.net",
+        "status": "备用"
+      },
+      "srcddda44abbd97": {
+        "name": "jinyingzy.com",
+        "status": "备用"
+      },
+      "src8d82ffa7f989": {
+        "name": "jyzyapi.com",
+        "status": "备用"
+      },
+      "src41101a09aaed": {
+        "name": "lzizy8.com",
+        "status": "推荐"
+      },
+      "src93e686dedef3": {
+        "name": "mdzyapi.com",
+        "status": "备用"
+      },
+      "src9374d86c798e": {
+        "name": "subocj.com",
+        "status": "备用"
+      },
+      "srcc4cb63512ec7": {
+        "name": "www.hongniuzy3.com",
+        "status": "备用"
+      },
+      "src339d67c00a43": {
+        "name": "www.huyaapi.com",
+        "status": "备用"
+      },
+      "src6366f2d68858": {
+        "name": "量子资源",
+        "status": "重复"
+      },
+      "src355e63213c4f": {
+        "name": "api.dyttcj.com",
+        "status": "备用"
+      },
+      "src10bc083b9cde": {
+        "name": "caiji.jjzyapi.com",
+        "status": "备用"
+      },
+      "srce04d0c662e5a": {
+        "name": "dyttzy5.tv",
+        "status": "备用"
+      },
+      "srce69a581d15ee": {
+        "name": "haohuazy.com",
+        "status": "备用"
+      },
+      "srcaf8e085c7f27": {
+        "name": "hongniuzy2.com",
+        "status": "备用"
+      },
+      "srcf11a10b08bc7": {
+        "name": "www.haohuazy.com",
+        "status": "备用"
+      },
+      "src280a40e79c96": {
+        "name": "www.iqiyizyapi.com",
+        "status": "备用"
+      },
+      "src23390d6832ba": {
+        "name": "www.jisuziyuan.com",
+        "status": "备用"
+      },
+      "src9785cb8c764b": {
+        "name": "bycj.rytvapi.com",
+        "status": "备用"
+      },
+      "srcf939d4943320": {
+        "name": "ffzy3.tv",
+        "status": "备用"
+      },
+      "src78d87e9dc610": {
+        "name": "ffzy4.tv",
+        "status": "备用"
+      },
+      "src222a6e6201b1": {
+        "name": "jisuziyuan.com",
+        "status": "备用"
+      },
+      "src22b685a5d825": {
+        "name": "jisuzy.com",
+        "status": "备用"
+      },
+      "srcec9b4ff0a6f2": {
+        "name": "jisuzy.tv",
+        "status": "备用"
+      },
+      "src700ff3c85137": {
+        "name": "jszyapicj.com",
+        "status": "备用"
+      },
+      "src7d753f8cc986": {
+        "name": "qp.69mini.com",
+        "status": "备用"
+      },
+      "srcc581c50b2fe4": {
+        "name": "www.cmov.cn",
+        "status": "备用"
+      },
+      "src669206549ca5": {
+        "name": "www.moduzy.com",
+        "status": "备用"
+      },
+      "srce1a8da3676ca": {
+        "name": "www.suboziyuan.net",
+        "status": "备用"
+      },
+      "src0d53bf790d17": {
+        "name": "xifanys.com",
+        "status": "备用"
+      },
+      "srcfe291fd8d754": {
+        "name": "豆瓣资源",
+        "status": "分类未通过"
+      },
+      "src361de0f46352": {
+        "name": "茅台资源",
+        "status": "搜索未通过"
+      },
+      "src31c573e633aa": {
+        "name": "卧龙资源",
+        "status": "分类未通过"
+      },
+      "srcd6abf09efcd4": {
+        "name": "猫眼资源",
+        "status": "分类未通过"
+      },
+      "src2d16563dc730": {
+        "name": "最大资源",
+        "status": "搜索未通过"
+      },
+      "srcbfa23ac81653": {
+        "name": "无尽资源",
+        "status": "搜索未通过"
+      },
+      "srca99acd4e73e5": {
+        "name": "旺旺资源",
+        "status": "分类未通过"
+      },
+      "src5a69484ce0ff": {
+        "name": "飘零资源",
+        "status": "分类未通过"
+      },
+      "src45de1a4dd824": {
+        "name": "艾旦影视",
+        "status": "分类未通过"
+      },
+      "src3800a8080bec": {
+        "name": "ffzy.tv",
+        "status": "备用"
+      },
+      "src89905729db4c": {
+        "name": "ffzy1.tv",
+        "status": "备用"
+      },
+      "srcf12c9fac2973": {
+        "name": "www.ffzy.tv",
+        "status": "备用"
+      },
+      "src6a4ad9b2e36e": {
+        "name": "www.ikunzy.com",
+        "status": "备用"
+      }
+    },
+    "discovery_stats": {
+      "channels": {
+        "GitHub MoonTV": {
+          "attempts": 8,
+          "readable": 7,
+          "feeds": 7,
+          "found": 334,
+          "unique": 90,
+          "duplicates": 244,
+          "added": 0
+        },
+        "GitHub LibreTV": {
+          "attempts": 2,
+          "readable": 2,
+          "feeds": 2,
+          "found": 68,
+          "unique": 9,
+          "duplicates": 59,
+          "added": 0
+        },
+        "GitHub LunaTV": {
+          "attempts": 3,
+          "readable": 3,
+          "feeds": 3,
+          "found": 108,
+          "unique": 3,
+          "duplicates": 105,
+          "added": 0
+        },
+        "GitHub TVBox": {
+          "attempts": 8,
+          "readable": 5,
+          "feeds": 5,
+          "found": 224,
+          "unique": 94,
+          "duplicates": 130,
+          "added": 2
+        },
+        "Gitee 影视源": {
+          "attempts": 1,
+          "readable": 1,
+          "feeds": 1,
+          "found": 30,
+          "unique": 0,
+          "duplicates": 30,
+          "added": 0
+        },
+        "Gitee TVBox": {
+          "attempts": 5,
+          "readable": 5,
+          "feeds": 2,
+          "found": 2,
+          "unique": 0,
+          "duplicates": 2,
+          "added": 0
+        },
+        "GitHub 搜索 libretv-sources": {
+          "attempts": 24,
+          "readable": 11,
+          "feeds": 11,
+          "found": 431,
+          "unique": 1,
+          "duplicates": 430,
+          "added": 0
+        },
+        "GitHub 搜索 moontv-source": {
+          "attempts": 7,
+          "readable": 1,
+          "feeds": 1,
+          "found": 37,
+          "unique": 0,
+          "duplicates": 37,
+          "added": 0
+        },
+        "GitHub 搜索 lunatv-config": {
+          "attempts": 21,
+          "readable": 6,
+          "feeds": 6,
+          "found": 153,
+          "unique": 0,
+          "duplicates": 153,
+          "added": 0
+        },
+        "GitHub 搜索 tvbox-config": {
+          "attempts": 22,
+          "readable": 6,
+          "feeds": 2,
+          "found": 6,
+          "unique": 0,
+          "duplicates": 6,
+          "added": 0
+        }
+      },
+      "failed_searches": [],
+      "discovered": 197,
+      "new_candidates": 118,
+      "published_new": 2,
+      "other_additions": 0
+    },
+    "retained": 28,
+    "merged": 84,
+    "added": 56,
+    "sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+    "full_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+    "merged_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+    "recommended_sha256": "1c12132f347b76e47659bda43cba51aad38437429f78e0444e48d8f21ad8c0f9"
+  },
+  {
     "utc": "2026-12-25T01:46:17.838374+00:00",
     "commit": "0758be15af4697d329f25fae9352ce558315f6ed",
     "discovery": true,

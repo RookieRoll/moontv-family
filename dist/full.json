@@ -157,6 +157,10 @@
       "name": "cdn.dzzyapi.com",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
     },
+    "src41101a09aaed": {
+      "name": "lzizy8.com",
+      "api": "https://lzizy8.com/api.php/provide/vod"
+    },
     "src3d5f0961d868": {
       "name": "api.ukuapi.com",
       "api": "https://api.ukuapi.com/api.php/provide/vod"
@@ -164,14 +168,6 @@
     "srcfd46d56492b1": {
       "name": "api.zeqaht.com",
       "api": "https://api.zeqaht.com/api.php/provide/vod"
-    },
-    "srcf4d225c71365": {
-      "name": "app.bfzyapi.com",
-      "api": "https://app.bfzyapi.com/api.php/provide/vod"
-    },
-    "srcd34ce5f81d49": {
-      "name": "bfzy2.tv",
-      "api": "https://bfzy2.tv/api.php/provide/vod"
     },
     "srcd48b3a506f7b": {
       "name": "cj.ffzyapi.com",
@@ -197,10 +193,6 @@
       "name": "jyzyapi.com",
       "api": "https://jyzyapi.com/api.php/provide/vod"
     },
-    "src41101a09aaed": {
-      "name": "lzizy8.com",
-      "api": "https://lzizy8.com/api.php/provide/vod"
-    },
     "src93e686dedef3": {
       "name": "mdzyapi.com",
       "api": "https://mdzyapi.com/api.php/provide/vod"
@@ -220,10 +212,6 @@
     "src355e63213c4f": {
       "name": "api.dyttcj.com",
       "api": "https://api.dyttcj.com/api.php/provide/vod"
-    },
-    "src4d199e2f9082": {
-      "name": "apibfzy.com",
-      "api": "https://apibfzy.com/api.php/provide/vod"
     },
     "src10bc083b9cde": {
       "name": "caiji.jjzyapi.com",
@@ -253,18 +241,6 @@
       "name": "www.jisuziyuan.com",
       "api": "https://www.jisuziyuan.com/api.php/provide/vod"
     },
-    "srcb74475fbe9f9": {
-      "name": "bf.xoxowin86cisyap.com",
-      "api": "https://bf.xoxowin86cisyap.com/api.php/provide/vod"
-    },
-    "src28dafa13aca6": {
-      "name": "bfzy1.tv",
-      "api": "https://bfzy1.tv/api.php/provide/vod"
-    },
-    "src5673099f433c": {
-      "name": "by.bfzyapi.com",
-      "api": "https://by.bfzyapi.com/api.php/provide/vod"
-    },
     "src9785cb8c764b": {
       "name": "bycj.rytvapi.com",
       "api": "https://bycj.rytvapi.com/api.php/provide/vod"
@@ -292,6 +268,66 @@
     "src700ff3c85137": {
       "name": "jszyapicj.com",
       "api": "https://jszyapicj.com/api.php/provide/vod"
+    },
+    "src7d753f8cc986": {
+      "name": "qp.69mini.com",
+      "api": "https://qp.69mini.com/api.php/provide/vod"
+    },
+    "srcc581c50b2fe4": {
+      "name": "www.cmov.cn",
+      "api": "https://www.cmov.cn/api.php/provide/vod"
+    },
+    "src669206549ca5": {
+      "name": "www.moduzy.com",
+      "api": "https://www.moduzy.com/api.php/provide/vod"
+    },
+    "srce1a8da3676ca": {
+      "name": "www.suboziyuan.net",
+      "api": "https://www.suboziyuan.net/api.php/provide/vod"
+    },
+    "src0d53bf790d17": {
+      "name": "xifanys.com",
+      "api": "https://xifanys.com/api.php/provide/vod"
+    },
+    "src3800a8080bec": {
+      "name": "ffzy.tv",
+      "api": "https://ffzy.tv/api.php/provide/vod"
+    },
+    "src89905729db4c": {
+      "name": "ffzy1.tv",
+      "api": "https://ffzy1.tv/api.php/provide/vod"
+    },
+    "srcf12c9fac2973": {
+      "name": "www.ffzy.tv",
+      "api": "https://www.ffzy.tv/api.php/provide/vod"
+    },
+    "src6a4ad9b2e36e": {
+      "name": "www.ikunzy.com",
+      "api": "https://www.ikunzy.com/api.php/provide/vod"
+    },
+    "srcf4d225c71365": {
+      "name": "app.bfzyapi.com",
+      "api": "https://app.bfzyapi.com/api.php/provide/vod"
+    },
+    "srcd34ce5f81d49": {
+      "name": "bfzy2.tv",
+      "api": "https://bfzy2.tv/api.php/provide/vod"
+    },
+    "src4d199e2f9082": {
+      "name": "apibfzy.com",
+      "api": "https://apibfzy.com/api.php/provide/vod"
+    },
+    "srcb74475fbe9f9": {
+      "name": "bf.xoxowin86cisyap.com",
+      "api": "https://bf.xoxowin86cisyap.com/api.php/provide/vod"
+    },
+    "src28dafa13aca6": {
+      "name": "bfzy1.tv",
+      "api": "https://bfzy1.tv/api.php/provide/vod"
+    },
+    "src5673099f433c": {
+      "name": "by.bfzyapi.com",
+      "api": "https://by.bfzyapi.com/api.php/provide/vod"
     },
     "srcd784e93f2ce1": {
       "name": "lzizy.net",
@@ -321,41 +357,13 @@
       "name": "lzzyapi.com",
       "api": "https://lzzyapi.com/api.php/provide/vod"
     },
-    "src7d753f8cc986": {
-      "name": "qp.69mini.com",
-      "api": "https://qp.69mini.com/api.php/provide/vod"
-    },
-    "srcc581c50b2fe4": {
-      "name": "www.cmov.cn",
-      "api": "https://www.cmov.cn/api.php/provide/vod"
-    },
     "srccbfe860495b2": {
       "name": "www.lzzy.tv",
       "api": "https://www.lzzy.tv/api.php/provide/vod"
     },
-    "src669206549ca5": {
-      "name": "www.moduzy.com",
-      "api": "https://www.moduzy.com/api.php/provide/vod"
-    },
-    "srce1a8da3676ca": {
-      "name": "www.suboziyuan.net",
-      "api": "https://www.suboziyuan.net/api.php/provide/vod"
-    },
-    "src0d53bf790d17": {
-      "name": "xifanys.com",
-      "api": "https://xifanys.com/api.php/provide/vod"
-    },
     "srcc95160479ba0": {
       "name": "cj.lziapi.com",
       "api": "https://cj.lziapi.com/api.php/provide/vod"
-    },
-    "src3800a8080bec": {
-      "name": "ffzy.tv",
-      "api": "https://ffzy.tv/api.php/provide/vod"
-    },
-    "src89905729db4c": {
-      "name": "ffzy1.tv",
-      "api": "https://ffzy1.tv/api.php/provide/vod"
     }
   }
 }

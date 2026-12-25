@@ -1,21 +1,21 @@
 {
-  "utc": "2026-12-25T01:46:17.838374+00:00",
-  "commit": "0758be15af4697d329f25fae9352ce558315f6ed",
+  "utc": "2026-12-25T01:50:01.110730+00:00",
+  "commit": "ba0b7045cad4315f686680fb9ccc6e9ecd373c86",
   "discovery": true,
   "feeds": 40,
   "candidates": 197,
   "results": {
-    "通过": 6,
-    "播放清单": 53,
-    "分片响应": 11,
-    "分类": 82,
-    "搜索": 31,
-    "同名同编号去重": 14
+    "通过": 7,
+    "播放清单": 30,
+    "分片响应": 22,
+    "同名同编号去重": 29,
+    "分类": 78,
+    "搜索": 31
   },
-  "recommended": 6,
-  "checked": 70,
+  "recommended": 7,
+  "checked": 59,
   "reference": 28,
-  "reference_full": 19,
+  "reference_full": 18,
   "reference_recommended": 2,
   "health": {
     "family3": {
@@ -32,6 +32,14 @@
     },
     "src10ee9009c31a": {
       "name": "iKun资源",
+      "status": "备用"
+    },
+    "src68dd0e1f2a3e": {
+      "name": "caiji.xgzyapi.com",
+      "status": "推荐"
+    },
+    "srcc60a55964952": {
+      "name": "cdn.dzzyapi.com",
       "status": "推荐"
     },
     "srcb36cb234dc3d": {
@@ -56,7 +64,7 @@
     },
     "src8e529b20899a": {
       "name": "暴风资源",
-      "status": "备用"
+      "status": "推荐"
     },
     "src5c43ddcfd4d9": {
       "name": "新浪资源",
@@ -106,14 +114,6 @@
       "name": "api.zeqaht.com",
       "status": "备用"
     },
-    "srcf4d225c71365": {
-      "name": "app.bfzyapi.com",
-      "status": "备用"
-    },
-    "srcd34ce5f81d49": {
-      "name": "bfzy2.tv",
-      "status": "备用"
-    },
     "srcd48b3a506f7b": {
       "name": "cj.ffzyapi.com",
       "status": "备用"
@@ -140,7 +140,7 @@
     },
     "src41101a09aaed": {
       "name": "lzizy8.com",
-      "status": "备用"
+      "status": "推荐"
     },
     "src93e686dedef3": {
       "name": "mdzyapi.com",
@@ -160,14 +160,10 @@
     },
     "src6366f2d68858": {
       "name": "量子资源",
-      "status": "备用"
+      "status": "重复"
     },
     "src355e63213c4f": {
       "name": "api.dyttcj.com",
-      "status": "备用"
-    },
-    "src4d199e2f9082": {
-      "name": "apibfzy.com",
       "status": "备用"
     },
     "src10bc083b9cde": {
@@ -196,6 +192,54 @@
     },
     "src23390d6832ba": {
       "name": "www.jisuziyuan.com",
+      "status": "备用"
+    },
+    "src9785cb8c764b": {
+      "name": "bycj.rytvapi.com",
+      "status": "备用"
+    },
+    "srcf939d4943320": {
+      "name": "ffzy3.tv",
+      "status": "备用"
+    },
+    "src78d87e9dc610": {
+      "name": "ffzy4.tv",
+      "status": "备用"
+    },
+    "src222a6e6201b1": {
+      "name": "jisuziyuan.com",
+      "status": "备用"
+    },
+    "src22b685a5d825": {
+      "name": "jisuzy.com",
+      "status": "备用"
+    },
+    "srcec9b4ff0a6f2": {
+      "name": "jisuzy.tv",
+      "status": "备用"
+    },
+    "src700ff3c85137": {
+      "name": "jszyapicj.com",
+      "status": "备用"
+    },
+    "src7d753f8cc986": {
+      "name": "qp.69mini.com",
+      "status": "备用"
+    },
+    "srcc581c50b2fe4": {
+      "name": "www.cmov.cn",
+      "status": "备用"
+    },
+    "src669206549ca5": {
+      "name": "www.moduzy.com",
+      "status": "备用"
+    },
+    "srce1a8da3676ca": {
+      "name": "www.suboziyuan.net",
+      "status": "备用"
+    },
+    "src0d53bf790d17": {
+      "name": "xifanys.com",
       "status": "备用"
     },
     "srcfe291fd8d754": {
@@ -234,104 +278,20 @@
       "name": "艾旦影视",
       "status": "分类未通过"
     },
-    "srcb74475fbe9f9": {
-      "name": "bf.xoxowin86cisyap.com",
+    "src3800a8080bec": {
+      "name": "ffzy.tv",
       "status": "备用"
     },
-    "src28dafa13aca6": {
-      "name": "bfzy1.tv",
+    "src89905729db4c": {
+      "name": "ffzy1.tv",
       "status": "备用"
     },
-    "src5673099f433c": {
-      "name": "by.bfzyapi.com",
+    "srcf12c9fac2973": {
+      "name": "www.ffzy.tv",
       "status": "备用"
     },
-    "src9785cb8c764b": {
-      "name": "bycj.rytvapi.com",
-      "status": "备用"
-    },
-    "src68dd0e1f2a3e": {
-      "name": "caiji.xgzyapi.com",
-      "status": "推荐"
-    },
-    "srcc60a55964952": {
-      "name": "cdn.dzzyapi.com",
-      "status": "推荐"
-    },
-    "srcf939d4943320": {
-      "name": "ffzy3.tv",
-      "status": "备用"
-    },
-    "src78d87e9dc610": {
-      "name": "ffzy4.tv",
-      "status": "备用"
-    },
-    "src222a6e6201b1": {
-      "name": "jisuziyuan.com",
-      "status": "备用"
-    },
-    "src22b685a5d825": {
-      "name": "jisuzy.com",
-      "status": "备用"
-    },
-    "srcec9b4ff0a6f2": {
-      "name": "jisuzy.tv",
-      "status": "备用"
-    },
-    "src700ff3c85137": {
-      "name": "jszyapicj.com",
-      "status": "备用"
-    },
-    "srcd784e93f2ce1": {
-      "name": "lzizy.net",
-      "status": "备用"
-    },
-    "src70b8aeb2b8d8": {
-      "name": "lzizy1.com",
-      "status": "备用"
-    },
-    "src60a38ddcd8e0": {
-      "name": "lzizy2.com",
-      "status": "备用"
-    },
-    "src0e684ef759f3": {
-      "name": "lzizy3.com",
-      "status": "备用"
-    },
-    "srcc5514b3da5d5": {
-      "name": "lzizy4.com",
-      "status": "备用"
-    },
-    "src53a50169879f": {
-      "name": "lzizy5.com",
-      "status": "备用"
-    },
-    "src7e1029c5fdff": {
-      "name": "lzzyapi.com",
-      "status": "备用"
-    },
-    "src7d753f8cc986": {
-      "name": "qp.69mini.com",
-      "status": "备用"
-    },
-    "srcc581c50b2fe4": {
-      "name": "www.cmov.cn",
-      "status": "备用"
-    },
-    "srccbfe860495b2": {
-      "name": "www.lzzy.tv",
-      "status": "备用"
-    },
-    "src669206549ca5": {
-      "name": "www.moduzy.com",
-      "status": "备用"
-    },
-    "srce1a8da3676ca": {
-      "name": "www.suboziyuan.net",
-      "status": "备用"
-    },
-    "src0d53bf790d17": {
-      "name": "xifanys.com",
+    "src6a4ad9b2e36e": {
+      "name": "www.ikunzy.com",
       "status": "备用"
     }
   },
@@ -355,14 +315,23 @@
         "duplicates": 59,
         "added": 0
       },
-      "GitHub TVBox": {
-        "attempts": 6,
+      "GitHub LunaTV": {
+        "attempts": 3,
         "readable": 3,
         "feeds": 3,
-        "found": 26,
-        "unique": 7,
-        "duplicates": 19,
+        "found": 108,
+        "unique": 3,
+        "duplicates": 105,
         "added": 0
+      },
+      "GitHub TVBox": {
+        "attempts": 8,
+        "readable": 5,
+        "feeds": 5,
+        "found": 224,
+        "unique": 94,
+        "duplicates": 130,
+        "added": 2
       },
       "Gitee 影视源": {
         "attempts": 1,
@@ -387,8 +356,8 @@
         "readable": 11,
         "feeds": 11,
         "found": 431,
-        "unique": 16,
-        "duplicates": 415,
+        "unique": 1,
+        "duplicates": 430,
         "added": 0
       },
       "GitHub 搜索 moontv-source": {
@@ -401,35 +370,35 @@
         "added": 0
       },
       "GitHub 搜索 lunatv-config": {
-        "attempts": 24,
-        "readable": 9,
-        "feeds": 9,
-        "found": 261,
-        "unique": 3,
-        "duplicates": 258,
-        "added": 1
+        "attempts": 21,
+        "readable": 6,
+        "feeds": 6,
+        "found": 153,
+        "unique": 0,
+        "duplicates": 153,
+        "added": 0
       },
       "GitHub 搜索 tvbox-config": {
-        "attempts": 24,
-        "readable": 7,
-        "feeds": 4,
-        "found": 204,
-        "unique": 72,
-        "duplicates": 132,
-        "added": 24
+        "attempts": 22,
+        "readable": 6,
+        "feeds": 2,
+        "found": 6,
+        "unique": 0,
+        "duplicates": 6,
+        "added": 0
       }
     },
     "failed_searches": [],
     "discovered": 197,
-    "new_candidates": 143,
-    "published_new": 25,
+    "new_candidates": 118,
+    "published_new": 2,
     "other_additions": 0
   },
   "retained": 28,
-  "merged": 82,
-  "added": 54,
-  "sha256": "68f407ac9995d7170460d2944ccbe9250572178d61d7de53fef576161649b10e",
-  "full_sha256": "68f407ac9995d7170460d2944ccbe9250572178d61d7de53fef576161649b10e",
-  "merged_sha256": "68f407ac9995d7170460d2944ccbe9250572178d61d7de53fef576161649b10e",
-  "recommended_sha256": "dcd75f2549e7969269a9b46b55da79c3fbb611cc23095dbd379501ecfdcdb8aa"
+  "merged": 84,
+  "added": 56,
+  "sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+  "full_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+  "merged_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
+  "recommended_sha256": "1c12132f347b76e47659bda43cba51aad38437429f78e0444e48d8f21ad8c0f9"
 }
