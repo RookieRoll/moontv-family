@@ -236,16 +236,45 @@ def config(sources, labels=None):
     return dict(cache_time=3600, api_site=sites, custom_category=[])
 
 
-def build(target, sources, full, labels, report):
+def retain(upstream, old):
+    sites = upstream['api_site']
+    if not sites or not all(isinstance(v.get('api'),str) and v['api'].startswith(('https://','http://'))
+                            and not BAD.search(str(v)) and not RISK.search(str(v))
+                            and not any(v.get(k) for k in ('adult','is_adult','isAdult','nsfw','isNSFW','is_nsfw'))
+                            for v in sites.values()):
+        raise ValueError('参考清单异常，保留上次发布')
+    return {**old, **upstream, 'api_site':{**sites, **{k:v for k,v in old.get('api_site',{}).items() if k not in sites}}}
+
+
+def merged_config(base, full, labels):
+    sites = dict(base['api_site'])
+    seen = set(labels) | {v['api'].rstrip('/') for v in sites.values()}
+    for key, row in config(full, labels)['api_site'].items():
+        if row['api'] in seen:
+            continue
+        while key in sites:
+            key = 'extra_'+key
+        sites[key] = row
+        seen.add(row['api'])
+    return {**base, 'api_site':sites}
+
+
+def build(target, sources, full, labels, report, base):
     target.mkdir(exist_ok=True)
-    for name, group in [('moontv',sources),('full',full)]:
-        data = dump(config(group,labels)).encode()
+    merged = merged_config(base,full,labels)
+    report.update(retained=len(base['api_site']), merged=len(merged['api_site']),
+                  added=len(merged['api_site'])-len(base['api_site']))
+    for name, cfg in [('moontv',merged),('full',merged),('merged',merged),
+                      ('recommended',config(sources,labels))]:
+        data = dump(cfg).encode()
         encoded = encode58(data)
-        if decode58(encoded) != json.loads(data):
+        if decode58(encoded) != cfg:
             raise ValueError('Base58')
-        report['sha256' if name=='moontv' else 'full_sha256'] = hashlib.sha256(data).hexdigest()
+        report['sha256' if name=='moontv' else name+'_sha256'] = hashlib.sha256(data).hexdigest()
         (target/(name+'.json')).write_bytes(data)
         (target/(name+'.txt')).write_bytes(encoded.encode())
+    (target/'checked.json').write_bytes(dump(config(full,labels)).encode())
+    (target/'retained.json').write_bytes(dump(base).encode())
     history = target/'history.json'
     previous = load(history) if history.exists() else []
     history.write_bytes(dump(([report]+previous)[:100]).encode())
@@ -267,18 +296,20 @@ def groups(pool, results):
 
 
 def main():
-    previous = existing('moontv.json')
-    prior_full = existing('full.json')
+    previous = existing('recommended.json')
+    prior_full = existing('checked.json')
     pool = {**previous, **prior_full}
     for k, api in load('sources.json').items():
         if api not in pool.values():
             pool[k] = api
     try:
-        labels = reference(fetch(REFERENCE)[0])
+        upstream = decode58(fetch(REFERENCE)[0])
+        base = retain(upstream, load(DIST/'retained.json'))
+        labels = reference(encode58(dump(base).encode()))
     except Exception:
         labels = {}
-    if not labels and not prior_full:
-        raise SystemExit('首次发布缺少参考清单')
+    if not labels:
+        raise SystemExit('参考清单不可用，保留上次发布')
     collect = os.getenv('DISCOVER')=='yes' or not previous
     found, feeds = discover() if collect else ([],0)
     for api in list(labels)+found:
@@ -292,15 +323,15 @@ def main():
               for k,(stage,_) in zip(pool,results)}
     report = dict(utc=datetime.now(timezone.utc).isoformat(), commit=os.getenv('GITHUB_SHA'),
                   discovery=collect, feeds=feeds, candidates=len(pool), results=counts,
-                  sources=len(selected), full=len(full), reference=len(labels),
+                  recommended=len(selected), checked=len(full), reference=len(upstream['api_site']),
                   reference_full=len(set(labels)&set(full.values())),
                   reference_recommended=len(set(labels)&set(selected.values())),
                   health={k:dict(name=labels.get(api,url.urlsplit(api).hostname),status=status[k])
                           for k,api in pool.items() if k in full or api in labels})
     print(dump({k:v for k,v in report.items() if k!='health'}))
-    if (collect and not feeds and not labels) or not eligible(previous, selected) or not eligible(prior_full,full):
+    if (collect and not feeds) or not eligible(previous, selected) or not eligible(prior_full,full):
         raise SystemExit('验证结果不足，保留上次发布')
-    build(DIST, selected, full, labels, report)
+    build(DIST, selected, full, labels, report, base)
 
 
 if __name__ == '__main__':

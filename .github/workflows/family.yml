@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/moontv.json dist/moontv.txt dist/full.json dist/full.txt dist/validation.json dist/history.json
+          git add -- dist/checked.json dist/retained.json dist/recommended.json dist/recommended.txt dist/moontv.json dist/moontv.txt dist/full.json dist/full.txt dist/merged.json dist/merged.txt dist/validation.json dist/history.json
           git commit -m '更新直连影视源订阅和检测报告'
           gh auth setup-git
           git push origin HEAD:main

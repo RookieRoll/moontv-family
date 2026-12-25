@@ -1,0 +1,18 @@
+{
+  "cache_time": 3600,
+  "api_site": {
+    "family3": {
+      "name": "360 资源",
+      "api": "https://360zyzz.com/api.php/provide/vod"
+    },
+    "family104": {
+      "name": "api.changzhang.tv",
+      "api": "https://api.changzhang.tv/api.php/provide/vod"
+    },
+    "srce86eec9ebd28": {
+      "name": "360zy.com",
+      "api": "https://360zy.com/api.php/provide/vod"
+    }
+  },
+  "custom_category": []
+}

@@ -11,8 +11,6 @@
     "搜索": 16,
     "分片响应": 8
   },
-  "sources": 3,
-  "full": 36,
   "reference": 28,
   "reference_full": 18,
   "reference_recommended": 1,
@@ -202,6 +200,13 @@
       "status": "备用"
     }
   },
-  "sha256": "8165207ec06ad1b8d1ad184ec5f8f36912a79d327c6e980b7ed1e06b8219eafb",
-  "full_sha256": "daddad87a0d9d05ef6f3484d38921f75281756652335fc41a3b87b5b6011a74d"
+  "sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+  "full_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+  "recommended": 3,
+  "checked": 36,
+  "retained": 28,
+  "merged": 46,
+  "added": 18,
+  "merged_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+  "recommended_sha256": "8165207ec06ad1b8d1ad184ec5f8f36912a79d327c6e980b7ed1e06b8219eafb"
 }

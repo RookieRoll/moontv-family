@@ -52,7 +52,7 @@ class Family(unittest.TestCase):
         self.assertEqual(chosen,{'a':api})
 
     def test_no_overwrite(self):
-        with patch.object(r,'fetch',return_value=('', '')), patch.object(r,'reference',return_value={api:'样例'}), patch.object(r,'discover',return_value=([],0)), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
+        with patch.object(r,'fetch',return_value=(r.encode58(json.dumps({'api_site':{'a':{'api':api}}}).encode()), '')), patch.object(r,'reference',return_value={api:'样例'}), patch.object(r,'discover',return_value=([],0)), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
             with self.assertRaises(SystemExit):
                 r.main()
             build.assert_not_called()
@@ -77,3 +77,17 @@ class Family(unittest.TestCase):
                                ('分片响应',None),('详情',None)])
         self.assertEqual(set(a),{'0'})
         self.assertEqual(set(b),{'0','2','3'})
+
+    def test_merge_reference(self):
+        other = 'https://another.example.org/api.php/provide/vod'
+        raw = {'name':'样例','api':api,'detail':'https://example.org'}
+        base = {'api_site':{'a':raw},'cache_time':7200}
+        a = r.merged_config(base,{'a':other,'b':api},{api:'样例'})
+        self.assertEqual(a['cache_time'],7200)
+        self.assertEqual(a['api_site']['a'],raw)
+        self.assertEqual(a['api_site']['extra_a']['api'],other)
+        self.assertEqual(len(a['api_site']),2)
+        self.assertEqual(r.merged_config(base,{},{}),base)
+        self.assertEqual(len(r.retain(base,{'api_site':{'old':raw}})['api_site']),2)
+        with self.assertRaises(ValueError):
+            r.retain({'api_site':{}},base)
