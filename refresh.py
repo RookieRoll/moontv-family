@@ -161,7 +161,10 @@ EXTRA = {
         'jinenge/tvbox/main/tvbox.json', 'qist/tvbox/master/0821.json',
         'kjxhb/tvbox/main/tvbox.json', 'qist/tvbox/master/jsm.json',
     ],
+    'Gitee 影视源': ['javaren/iptv_list/raw/master/output/vod_sources.json'],
     'Gitee TVBox': [
+        'Lfhgit4/tvbox/raw/master/TV.json',
+        'wangxiangru111/live-streaming-source/raw/master/tvbox.json',
         'andyszou/tvbox/raw/master/catbox.json',
         'edimax/maotv/raw/master/tvbox.json',
         'H_MF/tv/raw/main/tvbox.json',
