@@ -209,9 +209,53 @@
       "name": "www.huyaapi.com",
       "api": "https://www.huyaapi.com/api.php/provide/vod"
     },
+    "src355e63213c4f": {
+      "name": "api.dyttcj.com",
+      "api": "https://api.dyttcj.com/api.php/provide/vod"
+    },
+    "src4d199e2f9082": {
+      "name": "apibfzy.com",
+      "api": "https://apibfzy.com/api.php/provide/vod"
+    },
+    "src10bc083b9cde": {
+      "name": "caiji.jjzyapi.com",
+      "api": "https://caiji.jjzyapi.com/api.php/provide/vod"
+    },
     "srcc95160479ba0": {
       "name": "cj.lziapi.com",
       "api": "https://cj.lziapi.com/api.php/provide/vod"
+    },
+    "srce04d0c662e5a": {
+      "name": "dyttzy5.tv",
+      "api": "https://dyttzy5.tv/api.php/provide/vod"
+    },
+    "src3800a8080bec": {
+      "name": "ffzy.tv",
+      "api": "https://ffzy.tv/api.php/provide/vod"
+    },
+    "src89905729db4c": {
+      "name": "ffzy1.tv",
+      "api": "https://ffzy1.tv/api.php/provide/vod"
+    },
+    "srce69a581d15ee": {
+      "name": "haohuazy.com",
+      "api": "https://haohuazy.com/api.php/provide/vod"
+    },
+    "srcaf8e085c7f27": {
+      "name": "hongniuzy2.com",
+      "api": "https://hongniuzy2.com/api.php/provide/vod"
+    },
+    "srcf11a10b08bc7": {
+      "name": "www.haohuazy.com",
+      "api": "https://www.haohuazy.com/api.php/provide/vod"
+    },
+    "src280a40e79c96": {
+      "name": "www.iqiyizyapi.com",
+      "api": "https://www.iqiyizyapi.com/api.php/provide/vod"
+    },
+    "src23390d6832ba": {
+      "name": "www.jisuziyuan.com",
+      "api": "https://www.jisuziyuan.com/api.php/provide/vod"
     }
   }
 }

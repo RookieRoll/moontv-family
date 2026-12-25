@@ -12,6 +12,10 @@
     "srce86eec9ebd28": {
       "name": "360zy.com",
       "api": "https://360zy.com/api.php/provide/vod"
+    },
+    "src10ee9009c31a": {
+      "name": "iKun资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod"
     }
   },
   "custom_category": []
