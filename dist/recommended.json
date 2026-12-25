@@ -2,24 +2,20 @@
   "cache_time": 3600,
   "api_site": {
     "family3": {
-      "name": "360 资源",
+      "name": "🎬360 资源",
       "api": "https://360zyzz.com/api.php/provide/vod"
     },
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
     },
-    "srce86eec9ebd28": {
-      "name": "360zy.com",
-      "api": "https://360zy.com/api.php/provide/vod"
-    },
     "src68dd0e1f2a3e": {
       "name": "caiji.xgzyapi.com",
       "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
     },
-    "family104": {
-      "name": "api.changzhang.tv",
-      "api": "https://api.changzhang.tv/api.php/provide/vod"
+    "srce86eec9ebd28": {
+      "name": "360zy.com",
+      "api": "https://360zy.com/api.php/provide/vod"
     },
     "src68104c9a3b7e": {
       "name": "caiji.360zy.com",
@@ -28,6 +24,10 @@
     "srcb59d328ca213": {
       "name": "dzzy.com",
       "api": "https://dzzy.com/api.php/provide/vod"
+    },
+    "family104": {
+      "name": "api.changzhang.tv",
+      "api": "https://api.changzhang.tv/api.php/provide/vod"
     },
     "src020c84552853": {
       "name": "360zy4.com",

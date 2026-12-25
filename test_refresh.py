@@ -78,16 +78,25 @@ class Family(unittest.TestCase):
         self.assertEqual(set(a),{'0'})
         self.assertEqual(set(b),{'0','2','3'})
 
-    def test_merge_reference(self):
-        other = 'https://another.example.org/api.php/provide/vod'
-        raw = {'name':'样例','api':api,'detail':'https://example.org'}
-        base = {'api_site':{'a':raw},'cache_time':7200}
-        a = r.merged_config(base,{'a':other,'b':api},{api:'样例'})
-        self.assertEqual(a['cache_time'],7200)
-        self.assertEqual(a['api_site']['a'],raw)
-        self.assertEqual(a['api_site']['extra_a']['api'],other)
-        self.assertEqual(len(a['api_site']),2)
-        self.assertEqual(r.merged_config(base,{},{}),base)
-        self.assertEqual(len(r.retain(base,{'api_site':{'old':raw}})['api_site']),2)
+    def test_limit_and_order(self):
+        pool = {i:f'https://s{i}.example.org/api.php/provide/vod' for i in range(42)}
+        metrics = {i:dict(list_ms=1000-i*20) for i in pool}
+        rec, full, scores = r.shortlist({0:pool[0]},pool,metrics,{})
+        self.assertEqual(list(rec),[0])
+        self.assertEqual(list(full),[0]+list(range(41,12,-1)))
+        self.assertEqual(list(scores),list(full))
+        rec, full, _ = r.shortlist(pool,pool,metrics,{})
+        self.assertEqual(rec,full)
+        self.assertEqual(list(full),list(range(41,11,-1)))
+
+    def test_no_padding_or_duplicate(self):
+        pool = {'a':api,'b':api+'/'}
+        rec, full, _ = r.shortlist({},pool,{'a':{},'b':{}},{})
+        self.assertFalse(rec)
+        self.assertEqual(list(full.values()),[api])
+
+    def test_publish_scope(self):
         with self.assertRaises(ValueError):
-            r.retain({'api_site':{}},base)
+            r.build(None,{'old':api},{'a':api},{},{})
+        with self.assertRaises(ValueError):
+            r.build(None,{},dict.fromkeys(range(31),api),{},{})

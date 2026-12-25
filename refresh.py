@@ -396,7 +396,7 @@ def choose(pool, results):
 
 
 def eligible(previous, selected):
-    return bool(selected) and 2*len(selected) >= len(previous)
+    return bool(selected) and 2*len(selected) >= min(LIMIT,len(previous))
 
 
 def dump(data):
@@ -412,42 +412,31 @@ def config(sources, labels=None):
     return dict(cache_time=3600, api_site=sites, custom_category=[])
 
 
-def retain(upstream, old):
-    sites = upstream['api_site']
-    if not sites or not all(isinstance(v.get('api'),str) and v['api'].startswith(('https://','http://'))
-                            and not BAD.search(str(v)) and not RISK.search(str(v))
-                            and not any(v.get(k) for k in ('adult','is_adult','isAdult','nsfw','isNSFW','is_nsfw'))
-                            for v in sites.values()):
-        raise ValueError('参考清单异常，保留上次发布')
-    return {**old, **upstream, 'api_site':{**sites, **{k:v for k,v in old.get('api_site',{}).items() if k not in sites}}}
+LIMIT = 30
 
 
-def merged_config(base, full, labels):
-    sites = dict(base['api_site'])
-    seen = {identity(a) for a in labels} | {identity(v['api']) for v in sites.values()}
-    for key, row in config(full, labels)['api_site'].items():
-        if identity(row['api']) in seen:
+def shortlist(selected, full, metrics, records):
+    ordered, scores = ranked(full, metrics, records)
+    chosen, seen = {}, set()
+    # Playback passes first, then search-confirmed backups in score order.
+    for key in sorted(ordered, key=lambda k: k not in selected):
+        api = identity(ordered[key])
+        if api in seen:
             continue
-        while key in sites:
-            key = 'extra_'+key
-        sites[key] = row
-        seen.add(identity(row['api']))
-    return {**base, 'api_site':sites}
+        seen.add(api)
+        chosen[key] = api
+        if len(chosen) == LIMIT:
+            break
+    return ({k:v for k,v in chosen.items() if k in selected}, chosen,
+            {k:scores[k] for k in chosen})
 
 
-def build(target, sources, full, labels, report, base):
+def build(target, sources, full, labels, report):
+    if not full or len(full) > LIMIT or not sources.items() <= full.items():
+        raise ValueError('订阅范围异常')
     target.mkdir(exist_ok=True)
-    previous_sites = load(target/'moontv.json')['api_site']
-    current = dict(base['api_site'])
-    for key,row in previous_sites.items():
-        if key in current and current[key]['api'] == row['api']:
-            continue
-        while key in current and current[key] != row:
-            key = 'extra_'+key
-        current[key] = row
-    merged = merged_config({**base,'api_site':current},full,labels)
-    report.update(retained=len(base['api_site']), merged=len(merged['api_site']),
-                  added=len(merged['api_site'])-len(base['api_site']))
+    merged = config(full, labels)
+    report['merged'] = len(full)
     for name, cfg in [('moontv',merged),('full',merged),('merged',merged),
                       ('recommended',config(sources,labels))]:
         data = dump(cfg).encode()
@@ -458,7 +447,7 @@ def build(target, sources, full, labels, report, base):
         (target/(name+'.json')).write_bytes(data)
         (target/(name+'.txt')).write_bytes(encoded.encode())
     (target/'checked.json').write_bytes(dump(config(full,labels)).encode())
-    (target/'retained.json').write_bytes(dump(base).encode())
+    (target/'retained.json').write_bytes(dump(merged).encode())
     history = target/'history.json'
     previous = load(history) if history.exists() else []
     history.write_bytes(dump(([report]+previous)[:100]).encode())
@@ -490,13 +479,10 @@ def main():
                 k = 'extra_'+k
             pool[k] = api
     try:
-        upstream = decode58(fetch(REFERENCE)[0])
-        base = retain(upstream, load(DIST/'retained.json'))
-        labels = reference(encode58(dump(base).encode()))
+        raw = fetch(REFERENCE)[0]
+        labels = reference(raw)
     except Exception:
         labels = {}
-    if not labels:
-        raise SystemExit('参考清单不可用，保留上次发布')
     collect = os.getenv('DISCOVER')=='yes' or not previous
     owners, channels, failed = discover() if collect else ({},{},[])
     feeds = sum(v['feeds'] for v in channels.values())
@@ -510,26 +496,26 @@ def main():
     selected, full, counts = groups(pool,results)
     path = DIST/'health.json'
     records = load(path)['records'] if path.exists() else {}
-    selected, ranking = ranked(selected,metrics,records)
+    selected, full, ranking = shortlist(selected,full,metrics,records)
     status = {k:('推荐' if k in selected else '备用' if k in full else
                  '重复' if stage=='通过' else stage+'未通过')
               for k,(stage,_) in zip(pool,results)}
     report = dict(utc=datetime.now(timezone.utc).isoformat(), commit=os.getenv('GITHUB_SHA'),
                   discovery=collect, feeds=feeds, candidates=len(pool), results=counts,
-                  recommended=len(selected), checked=len(full), reference=len(upstream['api_site']),
+                  recommended=len(selected), checked=len(full), reference=len(labels),
                   reference_full=len(set(labels)&set(full.values())),
                   reference_recommended=len(set(labels)&set(selected.values())),
                   health={k:dict(name=labels.get(api,url.urlsplit(api).hostname),status=status[k])
-                          for k,api in pool.items() if k in full or api in labels})
+                          for k,api in pool.items() if k in full})
     print(dump({k:v for k,v in report.items() if k!='health'}))
-    if (collect and not feeds) or not eligible(previous, selected) or not eligible(prior_full,full):
+    if (collect and not feeds) or (previous and not eligible(previous,selected)) or not eligible(prior_full,full):
         raise SystemExit('验证结果不足，保留上次发布')
     report['ranking'] = ranking
     if collect:
         prior = set(existing('moontv.json').values())
-        current = {x['api'] for x in merged_config(base,full,labels)['api_site'].values()}
+        current = set(full.values())
         report['discovery_stats'] = discovery_report(owners,channels,failed,prior,current)
-    build(DIST, selected, full, labels, report, base)
+    build(DIST, selected, full, labels, report)
 
 
 if __name__ == '__main__':
