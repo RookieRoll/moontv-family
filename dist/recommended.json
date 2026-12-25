@@ -16,6 +16,14 @@
     "src10ee9009c31a": {
       "name": "iKun资源",
       "api": "https://ikunzyapi.com/api.php/provide/vod"
+    },
+    "src68dd0e1f2a3e": {
+      "name": "caiji.xgzyapi.com",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
+    },
+    "srcc60a55964952": {
+      "name": "cdn.dzzyapi.com",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
     }
   },
   "custom_category": []
