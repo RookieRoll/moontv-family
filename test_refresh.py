@@ -52,9 +52,28 @@ class Family(unittest.TestCase):
         self.assertEqual(chosen,{'a':api})
 
     def test_no_overwrite(self):
-        with patch.object(r,'discover',return_value=([],0)), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
+        with patch.object(r,'fetch',return_value=('', '')), patch.object(r,'reference',return_value={api:'样例'}), patch.object(r,'discover',return_value=([],0)), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
             with self.assertRaises(SystemExit):
                 r.main()
             build.assert_not_called()
         self.assertFalse(r.eligible([1,2,3],[1]))
         self.assertTrue(r.eligible([1,2,3],[1,2]))
+
+    def test_reference(self):
+        doc = {'api_site':{'a':{'api':'https://pz.v88.qzz.io/?url=http://example.org/api.php/provide/vod','name':'🎬样例'},
+                           'b':{'api':api,'adult':True}}}
+        encoded = r.encode58(json.dumps(doc).encode())
+        self.assertEqual(r.decode58(encoded),doc)
+        self.assertEqual(r.reference(encoded),{api:'样例'})
+        self.assertEqual(r.encode58(b'hello world'),'StV1DL6CwTryKyV')
+
+    def test_paths(self):
+        for path in ['xinlangapi.php/provide/vod','provide/vod/from/jinyingyun/at/json']:
+            self.assertTrue(r.API.fullmatch('https://example.org/'+path))
+
+    def test_groups(self):
+        pool = {str(i):str(i) for i in range(5)}
+        a,b,_ = r.groups(pool,[('通过',('x','4')),('搜索',None),('播放清单',None),
+                               ('分片响应',None),('详情',None)])
+        self.assertEqual(set(a),{'0'})
+        self.assertEqual(set(b),{'0','2','3'})

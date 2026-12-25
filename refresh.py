@@ -43,7 +43,7 @@ FEEDS = [
     'haojun19980728-prog/libretv-source-list/main/libretv-sources.json',
 ]
 DIST = Path('dist')
-API = re.compile(r'https://([a-z0-9-]+\.)+[a-z]{2,}/api\.php/provide/vod')
+API = re.compile(r'https://([a-z0-9-]+\.)+[a-z]{2,}/(?:(?:xinlang)?api\.php/provide/vod|provide/vod/from/jinyingyun/at/json)')
 RISK = re.compile(r'xxx|nsfw|18\+|sex|avzy|情色|黑料|黄片|色情|中字无码|两性|深夜|麻豆|杏吧|番号|女优|情色|🔞', re.I)
 
 
@@ -101,6 +101,44 @@ def extract(doc):
             yield api
 
 
+REFERENCE = 'https://raw.githubusercontent.com/hafrey1/LunaTV-config/refs/heads/main/jin18.txt'
+ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
+
+
+def encode58(data):
+    n = int.from_bytes(data, 'big')
+    digits = []
+    while n:
+        n, digit = divmod(n,58)
+        digits.append(ALPHABET[digit])
+    return ''.join(reversed(digits))
+
+
+def decode58(text):
+    text = text.strip()
+    if not 0 < len(text) <= 100000:
+        raise ValueError('size')
+    n = 0
+    for char in text:
+        n = n*58 + ALPHABET.index(char)
+    return json.loads(n.to_bytes((n.bit_length()+7)//8,'big'))
+
+
+def reference(text):
+    rows = decode58(text)['api_site']
+    result = {}
+    for row in rows.values():
+        api = row.get('api','')
+        parts = url.urlsplit(api)
+        if parts.hostname == 'pz.v88.qzz.io':
+            api = url.parse_qs(parts.query).get('url',[''])[0]
+        api = re.sub('^http://','https://',api).rstrip('/')
+        if list(extract([dict(row,api=api)])):
+            label = re.sub(r'[^\w一-龥 ]','',row.get('name','')).strip()[:32]
+            result[api] = label or url.urlsplit(api).hostname
+    return result
+
+
 def discover():
     feeds = list(FEEDS)
     try:
@@ -139,13 +177,17 @@ def probe(api):
             hits = list(sample(api,wd=word))
             if hits:
                 break
+        best = stage
         for title, key, _ in hits[:2]:
             try:
                 stage = '详情'
                 name, _, playback = next(sample(api, ids=key))
                 if name != title:
                     continue
+                if not playback:
+                    continue
                 stage = '播放清单'
+                best = stage
                 link = re.search(r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?',playback).group()
                 for _ in range(3):
                     text, base = fetch(link)
@@ -154,11 +196,12 @@ def probe(api):
                     link = url.urljoin(base, next(x.strip() for x in text.splitlines()
                                                  if x.strip() and not x.startswith('#')))
                     if '#EXTINF:' in text:
-                        stage = '分片响应'
+                        stage = best = '分片响应'
                         fetch(link, 'HEAD')
                         return '通过', (title, key)
             except Exception:
                 continue
+        stage = best if best != "搜索" else stage
     except Exception:
         pass
     return stage, None
@@ -184,46 +227,80 @@ def dump(data):
     return json.dumps(data, ensure_ascii=False, indent=2)+'\n'
 
 
-def config(sources):
+def config(sources, labels=None):
     sites = {}
     for key, api in sources.items():
         if not API.fullmatch(api) or RISK.search(api) or BAD.search(api):
             raise ValueError('invalid source')
-        sites[key] = dict(name=url.urlsplit(api).hostname, api=api)
+        sites[key] = dict(name=(labels or {}).get(api,url.urlsplit(api).hostname), api=api)
     return dict(cache_time=3600, api_site=sites, custom_category=[])
 
 
-def build(target, sources, report):
-    data = dump(config(sources)).encode()
-    report['sha256'] = hashlib.sha256(data).hexdigest()
+def build(target, sources, full, labels, report):
     target.mkdir(exist_ok=True)
-    (target/'moontv.json').write_bytes(data)
+    for name, group in [('moontv',sources),('full',full)]:
+        data = dump(config(group,labels)).encode()
+        encoded = encode58(data)
+        if decode58(encoded) != json.loads(data):
+            raise ValueError('Base58')
+        report['sha256' if name=='moontv' else 'full_sha256'] = hashlib.sha256(data).hexdigest()
+        (target/(name+'.json')).write_bytes(data)
+        (target/(name+'.txt')).write_bytes(encoded.encode())
+    history = target/'history.json'
+    previous = load(history) if history.exists() else []
+    history.write_bytes(dump(([report]+previous)[:100]).encode())
     (target/'validation.json').write_bytes(dump(report).encode())
 
 
+def existing(name):
+    path = DIST/name
+    return {k:v['api'] for k,v in load(path)['api_site'].items()} if path.exists() else {}
+
+
+def groups(pool, results):
+    selected, counts = choose(pool,results)
+    full = dict(selected)
+    for (k,api),(stage,_) in zip(pool.items(),results):
+        if stage in ('播放清单','分片响应'):
+            full[k] = api
+    return selected, full, counts
+
+
 def main():
-    old = DIST/'moontv.json'
-    previous = {k:v['api'] for k,v in load(old)['api_site'].items()} if old.exists() else {}
-    pool = dict(previous)
+    previous = existing('moontv.json')
+    prior_full = existing('full.json')
+    pool = {**previous, **prior_full}
     for k, api in load('sources.json').items():
         if api not in pool.values():
             pool[k] = api
-    collect = os.getenv('DISCOVER')=='yes' or not old.exists()
-    feeds = 0
-    if collect:
-        found, feeds = discover()
-        for api in found:
-            if api not in pool.values():
-                pool['src'+hashlib.sha256(api.encode()).hexdigest()[:12]] = api
-    with futures.ThreadPoolExecutor(6) as workers:
-        selected, counts = choose(pool, workers.map(probe, pool.values()))
+    try:
+        labels = reference(fetch(REFERENCE)[0])
+    except Exception:
+        labels = {}
+    if not labels and not prior_full:
+        raise SystemExit('首次发布缺少参考清单')
+    collect = os.getenv('DISCOVER')=='yes' or not previous
+    found, feeds = discover() if collect else ([],0)
+    for api in list(labels)+found:
+        if api not in pool.values():
+            pool['src'+hashlib.sha256(api.encode()).hexdigest()[:12]] = api
+    with futures.ThreadPoolExecutor(8) as workers:
+        results = list(workers.map(probe, pool.values()))
+    selected, full, counts = groups(pool,results)
+    status = {k:('推荐' if k in selected else '备用' if k in full else
+                 '重复' if stage=='通过' else stage+'未通过')
+              for k,(stage,_) in zip(pool,results)}
     report = dict(utc=datetime.now(timezone.utc).isoformat(), commit=os.getenv('GITHUB_SHA'),
                   discovery=collect, feeds=feeds, candidates=len(pool), results=counts,
-                  sources=len(selected))
-    print(dump(report))
-    if (collect and not feeds) or not eligible(previous, selected):
+                  sources=len(selected), full=len(full), reference=len(labels),
+                  reference_full=len(set(labels)&set(full.values())),
+                  reference_recommended=len(set(labels)&set(selected.values())),
+                  health={k:dict(name=labels.get(api,url.urlsplit(api).hostname),status=status[k])
+                          for k,api in pool.items() if k in full or api in labels})
+    print(dump({k:v for k,v in report.items() if k!='health'}))
+    if (collect and not feeds and not labels) or not eligible(previous, selected) or not eligible(prior_full,full):
         raise SystemExit('验证结果不足，保留上次发布')
-    build(DIST, selected, report)
+    build(DIST, selected, full, labels, report)
 
 
 if __name__ == '__main__':
