@@ -1,6 +1,10 @@
 {
   "cache_time": 3600,
   "api_site": {
+    "family3": {
+      "name": "360 资源",
+      "api": "https://360zyzz.com/api.php/provide/vod"
+    },
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
@@ -17,13 +21,17 @@
       "name": "dzzy.com",
       "api": "https://dzzy.com/api.php/provide/vod"
     },
-    "srcb88e9a7d64d1": {
-      "name": "360zy.tv",
-      "api": "https://360zy.tv/api.php/provide/vod"
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
+      "api": "https://caiji.360zy.com/api.php/provide/vod"
     },
     "src87a13adb5268": {
       "name": "xiguazy.tv",
       "api": "https://xiguazy.tv/api.php/provide/vod"
+    },
+    "srcf63e999b8f41": {
+      "name": "360zy3.com",
+      "api": "https://360zy3.com/api.php/provide/vod"
     },
     "src10ee9009c31a": {
       "name": "iKun资源",
@@ -33,9 +41,25 @@
       "name": "yhzy.cc",
       "api": "https://yhzy.cc/api.php/provide/vod"
     },
-    "src6a4ad9b2e36e": {
-      "name": "www.ikunzy.com",
-      "api": "https://www.ikunzy.com/api.php/provide/vod"
+    "src9e95ed36edec": {
+      "name": "360zy2.com",
+      "api": "https://360zy2.com/api.php/provide/vod"
+    },
+    "src574e8b608c54": {
+      "name": "360zy6.com",
+      "api": "https://360zy6.com/api.php/provide/vod"
+    },
+    "srce2a87a0b8863": {
+      "name": "360zy5.com",
+      "api": "https://360zy5.com/api.php/provide/vod"
+    },
+    "src360183181d1e": {
+      "name": "360zy8.com",
+      "api": "https://360zy8.com/api.php/provide/vod"
+    },
+    "src388ba5ac14cf": {
+      "name": "360zy9.com",
+      "api": "https://360zy9.com/api.php/provide/vod"
     }
   },
   "custom_category": []

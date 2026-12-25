@@ -1,53 +1,56 @@
 {
-  "updated": "2026-12-25T20:43:29.200509+08:00",
+  "updated": "2026-12-26T07:35:47.901565+08:00",
   "records": {
     "family3": {
       "address": "84e8ae98e25aa061261b825a351cd6a82e8daa5d38ca908d54a9fabdd250ccd2",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": true
       },
-      "play_tests": 2,
-      "play_success": 2
+      "play_tests": 3,
+      "play_success": 3
     },
     "srcc60a55964952": {
       "address": "c60a55964952af6e9da4a04f98ef8b69cce629459cc27facb29a17ab8d2a0ea4",
-      "success": 4,
+      "success": 5,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": true
       },
-      "play_tests": 2,
-      "play_success": 2
+      "play_tests": 3,
+      "play_success": 3
     },
     "src68dd0e1f2a3e": {
       "address": "68dd0e1f2a3e99d4ead0c3df6d49694227a0415d8d553a760860382d6e4382c5",
-      "success": 4,
+      "success": 5,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": true
       },
-      "play_tests": 2,
-      "play_success": 2
+      "play_tests": 3,
+      "play_success": 3
     },
     "srce86eec9ebd28": {
       "address": "e86eec9ebd2867ab9a4c12beea8141513a3490df4c37887549f72767045d5c58",
@@ -67,14 +70,15 @@
     },
     "src68104c9a3b7e": {
       "address": "68104c9a3b7e2fbaa8cdf7f3119dc09365298bc1c2530f6f1b4a229653b4f25b",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -83,14 +87,15 @@
     },
     "srcb59d328ca213": {
       "address": "b59d328ca21341c83f3f38ad63c200d494337d748d5bc0937b94b129a404bb92",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -99,19 +104,20 @@
     },
     "family104": {
       "address": "00a52a18a31ed1235c86938535632cae337632efcf540b2f7f825d80fe035627",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": true
       },
-      "play_tests": 2,
-      "play_success": 2
+      "play_tests": 3,
+      "play_success": 3
     },
     "src020c84552853": {
       "address": "020c84552853763507b62c0e7735d0acf406f34c475a2cb79653c8d788a34fe3",
@@ -131,14 +137,15 @@
     },
     "src360183181d1e": {
       "address": "360183181d1ede4af58f363613bcad67cd438bd2dead924ed71b470294588eba",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -163,14 +170,15 @@
     },
     "src574e8b608c54": {
       "address": "574e8b608c5405f1ea45dadd8f2b9b437f9d4a02f4883b24cdebdce0390a53be",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -195,14 +203,15 @@
     },
     "srce2a87a0b8863": {
       "address": "e2a87a0b8863bcf591089f9671e392d5a5c3049decaa4e46c41175478045046d",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -212,29 +221,31 @@
     "srcf63e999b8f41": {
       "address": "f63e999b8f41986e6629f5e850cd4c6453b0460981816be5623654222b821c91",
       "success": 2,
-      "failure": 0,
+      "failure": 1,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": false
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
-        "api": true,
+        "api": false,
         "search": true,
         "playback": true
       }
     },
     "src388ba5ac14cf": {
       "address": "388ba5ac14cf9a6b4736ee56d7da01e71bcc82b6dd116dc904b388b4e4a15bc4",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -243,14 +254,15 @@
     },
     "src9e95ed36edec": {
       "address": "9e95ed36edec9ac5cb3fcd2dab869f62b2a57d9545e141b3a1090c26f41bc868",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -259,14 +271,15 @@
     },
     "src87a13adb5268": {
       "address": "87a13adb52689287b86a5f003d454e026801c67732658f1aaa8268d8e5239220",
-      "success": 2,
+      "success": 3,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 2,
-      "play_success": 2,
-      "run": "51786585507",
+      "play_tests": 3,
+      "play_success": 3,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -291,82 +304,87 @@
     },
     "srccceade9413d9": {
       "address": "cceade9413d9547f7fe929f0dbd239c0d9c3578ead1c2bf0c871afc9bfb992c8",
-      "success": 5,
+      "success": 6,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51708922831",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 1,
+      "play_tests": 2,
       "play_success": 0
     },
     "srcfc4bc5d92b09": {
       "address": "fc4bc5d92b095f5a783d9f3aa1003e1651b91570b18f7a9e65828c34fd390821",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 2,
+      "play_tests": 3,
       "play_success": 0
     },
     "src3d5f0961d868": {
       "address": "3d5f0961d868f5a29edf3e6e80f32c566191a06ff2ab25d32f9c3d9625380f1c",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 2,
+      "play_tests": 3,
       "play_success": 0
     },
     "srce07039e4e832": {
       "address": "e07039e4e83284f3640a69f59b50535c73567e3168aa31ce08454f1c746a0b44",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 2,
+      "play_tests": 3,
       "play_success": 0
     },
     "src5c43ddcfd4d9": {
       "address": "5c43ddcfd4d94a1d1c0c6f1ac7d9ab1b4c3801a1b317034a0081ddf1d00c7698",
-      "success": 6,
+      "success": 7,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 2,
+      "play_tests": 3,
       "play_success": 0
     },
     "srcfd46d56492b1": {
@@ -435,18 +453,19 @@
     },
     "srcb7990671ab43": {
       "address": "b7990671ab43eae391b9e2cc120401ededc9de768a261733a8332e210c7ea484",
-      "success": 5,
+      "success": 6,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "run": "51708922831",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
         "playback": false
       },
-      "play_tests": 1,
+      "play_tests": 2,
       "play_success": 0
     },
     "srcd48b3a506f7b": {
@@ -483,14 +502,15 @@
     },
     "src10ee9009c31a": {
       "address": "10ee9009c31aca814d2a6de8e0f7341f3733521a9d939eb1a7d0b91e200fc81d",
-      "success": 1,
+      "success": 2,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 1,
-      "play_success": 1,
-      "run": "51786585507",
+      "play_tests": 2,
+      "play_success": 2,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -499,14 +519,15 @@
     },
     "src557985eab3b0": {
       "address": "557985eab3b089f1562df9d727a449257345c6a9e8394443be257a013b1033ed",
-      "success": 1,
+      "success": 2,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 1,
-      "play_success": 1,
-      "run": "51786585507",
+      "play_tests": 2,
+      "play_success": 2,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
@@ -515,18 +536,19 @@
     },
     "src6a4ad9b2e36e": {
       "address": "6a4ad9b2e36e97c556ee029ac623d4a93842e574f495736963555025909c4fa3",
-      "success": 1,
+      "success": 2,
       "failure": 0,
       "daily": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-26": true
       },
-      "play_tests": 1,
+      "play_tests": 2,
       "play_success": 1,
-      "run": "51786585507",
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
-        "playback": true
+        "playback": false
       }
     },
     "src8d82ffa7f989": {
@@ -539,6 +561,134 @@
       "play_tests": 1,
       "play_success": 0,
       "run": "51786585507",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src669206549ca5": {
+      "address": "669206549ca535a328f57e7bb44d18993c3e68c3fa97a9fbd13d6d8aacb90f6c",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src8014a71db8da": {
+      "address": "8014a71db8dace1a7637902e17bb46c51c8c73ac5fa089193146a033a9f7df63",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src1e24f6974f64": {
+      "address": "1e24f6974f6446c1ae6ce8b9cf59a94a5d561ce416f0758dd7a675516c8becd3",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src339d67c00a43": {
+      "address": "339d67c00a43788fc4091fd6a586a7a33033753b2b8afc98f12b66fef923b362",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src790172e095ca": {
+      "address": "790172e095caf7cc8d9e0d5eba6ac8e9813af3c73f7cd53c3f08e6c52447e123",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src700ff3c85137": {
+      "address": "700ff3c85137fff8a7d05a0a0a32310122813a77f09dad4f4b74000c64334c4d",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "srcec9b4ff0a6f2": {
+      "address": "ec9b4ff0a6f21d2b2c4736d95e58a27567c30bbba84d3e5df81e829723ce9db5",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
+      "latest": {
+        "api": true,
+        "search": true,
+        "playback": false
+      }
+    },
+    "src78d87e9dc610": {
+      "address": "78d87e9dc6102a7fee619e0abedd0f05d3ef48c2919c729df2a1888fd10ef8d5",
+      "success": 1,
+      "failure": 0,
+      "daily": {
+        "2026-12-26": true
+      },
+      "play_tests": 1,
+      "play_success": 0,
+      "run": "51864763169",
       "latest": {
         "api": true,
         "search": true,
