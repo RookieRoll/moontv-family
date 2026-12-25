@@ -8,12 +8,32 @@ import os
 import re
 import socket
 import urllib.parse as url
-import zipfile
+
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-import family
+BAD = re.compile(r'成人|倫理|伦理|18禁|三级片|福利|写真|里番|R18|adult|porn|hentai|情色|限制级|无码|性欲|性爱|裸露|淫', re.I)
+NORMAL = re.compile('国产剧|电视剧|动漫|动画|综艺|喜剧|科幻|纪录|儿童|卡通|家庭|冒险|奇幻|武侠|历史|电影|动作片|战争片|剧情片')
+SAMPLES = ('哪吒','西游记','流浪地球')
+
+
+def load(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def sample(api, **params):
+    rows = read_json(api+'?'+url.urlencode(dict(ac='detail', **params)))['list']
+    for row in rows:
+        title = str(row.get('vod_name',''))
+        key = str(row.get('vod_id',''))
+        if not key.isdecimal() or not title or BAD.search(str(row)) or RISK.search(title):
+            continue
+        if 'wd' in params and params['wd'] not in title:
+            continue
+        if 'ids' in params and key != params['ids']:
+            continue
+        yield (title,key,str(row.get('vod_play_url','')))
 
 FEEDS = [
     'Yesbaiwan/OuonnkiTV-Source/main/tv_source/OuonnkiTV/full-noadult.json',
@@ -76,8 +96,8 @@ def extract(doc):
             continue
         api = str(row.get('api') or row.get('url') or '').rstrip('/')
         label = str(row.get('name', '')) + api
-        if (API.fullmatch(api) and not family.deny.search(label) and not RISK.search(label)
-                and not any(row.get(k) for k in ('adult', 'is_adult', 'isAdult', 'nsfw'))):
+        if (API.fullmatch(api) and not BAD.search(label) and not RISK.search(label)
+                and not any(row.get(k) for k in ('adult', 'is_adult', 'isAdult', 'nsfw', 'isNSFW', 'is_nsfw'))):
             yield api
 
 
@@ -104,24 +124,29 @@ def discover():
 
 
 def probe(api):
+    if not API.fullmatch(api) or RISK.search(api) or BAD.search(api):
+        return '来源排除', None
     stage = '分类'
     try:
         categories = read_json(api+'?ac=list')['class']
-        normal = {str(x['type_name']) for x in categories if family.genre.search(str(x['type_name']))
-                  and not family.deny.search(str(x['type_name']))}
-        if len(normal) < 2:
+        normal = {str(x['type_name']) for x in categories if NORMAL.search(str(x['type_name']))
+                  and not BAD.search(str(x['type_name']))}
+        if len(normal) < 2 or len(normal)*3 < len(categories):
             return stage, None
         stage = '搜索'
-        hits = family.query(api, {'wd':'哪吒'}, loader=read_json)
-        for item in hits[:2]:
+        hits = []
+        for word in SAMPLES:
+            hits = list(sample(api,wd=word))
+            if hits:
+                break
+        for title, key, _ in hits[:2]:
             try:
                 stage = '详情'
-                key = str(item['vod_id'])
-                detail = family.query(api, {'ids':key}, loader=read_json)[0]
-                if (item['vod_name'],item['vod_year']) != (detail['vod_name'],detail['vod_year']):
+                name, _, playback = next(sample(api, ids=key))
+                if name != title:
                     continue
                 stage = '播放清单'
-                link = detail['vod_play_url'].split('#')[0].split('$')[1]
+                link = re.search(r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?',playback).group()
                 for _ in range(3):
                     text, base = fetch(link)
                     if not text.lstrip().startswith('#EXTM3U'):
@@ -131,7 +156,7 @@ def probe(api):
                     if '#EXTINF:' in text:
                         stage = '分片响应'
                         fetch(link, 'HEAD')
-                        return '通过', (item['vod_name'], key)
+                        return '通过', (title, key)
             except Exception:
                 continue
     except Exception:
@@ -159,31 +184,30 @@ def dump(data):
     return json.dumps(data, ensure_ascii=False, indent=2)+'\n'
 
 
+def config(sources):
+    sites = {}
+    for key, api in sources.items():
+        if not API.fullmatch(api) or RISK.search(api) or BAD.search(api):
+            raise ValueError('invalid source')
+        sites[key] = dict(name=url.urlsplit(api).hostname, api=api)
+    return dict(cache_time=3600, api_site=sites, custom_category=[])
+
+
 def build(target, sources, report):
+    data = dump(config(sources)).encode()
+    report['sha256'] = hashlib.sha256(data).hexdigest()
     target.mkdir(exist_ok=True)
-    sites = {k:dict(name='家庭 · '+url.urlsplit(v).hostname, api='http://127.0.0.1:18765/'+k)
-             for k,v in sources.items()}
-    cfg = dict(cache_time=3600, api_site=sites, custom_category=[])
-    (target/'MoonTV-family.json').write_text(dump(cfg), encoding='utf8')
-    (target/'sources.json').write_text(dump(sources), encoding='utf8')
-    archive = target/'MoonTV-family.zip'
-    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
-        for name in ['family.py','start.cmd','titles.json','使用说明.txt']:
-            z.write(name)
-        for name in ['MoonTV-family.json','sources.json']:
-            z.write(target/name,name)
-    with zipfile.ZipFile(archive) as z:
-        if z.testzip() or json.loads(z.read('sources.json')) != sources:
-            raise ValueError('archive')
-    report['sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (target/'report.json').write_text(dump(report),encoding='utf8')
+    (target/'moontv.json').write_bytes(data)
+    (target/'validation.json').write_bytes(dump(report).encode())
 
 
 def main():
-    old = DIST/'sources.json'
-    previous = family.load(old) if old.exists() else family.load('sources.json')
+    old = DIST/'moontv.json'
+    previous = {k:v['api'] for k,v in load(old)['api_site'].items()} if old.exists() else {}
     pool = dict(previous)
-    pool.update(family.load('sources.json'))
+    for k, api in load('sources.json').items():
+        if api not in pool.values():
+            pool[k] = api
     collect = os.getenv('DISCOVER')=='yes' or not old.exists()
     feeds = 0
     if collect:
@@ -195,7 +219,7 @@ def main():
         selected, counts = choose(pool, workers.map(probe, pool.values()))
     report = dict(utc=datetime.now(timezone.utc).isoformat(), commit=os.getenv('GITHUB_SHA'),
                   discovery=collect, feeds=feeds, candidates=len(pool), results=counts,
-                  sources=len(selected), titles=len(family.titles))
+                  sources=len(selected))
     print(dump(report))
     if (collect and not feeds) or not eligible(previous, selected):
         raise SystemExit('验证结果不足，保留上次发布')

@@ -1,4 +1,4 @@
-name: MoonTV family
+name: MoonTV sources
 on:
   push:
     branches: [main]
@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/MoonTV-family.zip dist/MoonTV-family.json dist/sources.json dist/report.json
-          git commit -m '更新家庭点播配置和检测报告'
+          git add -- dist/moontv.json dist/validation.json
+          git commit -m '更新直连影视源订阅和检测报告'
           gh auth setup-git
           git push origin HEAD:main

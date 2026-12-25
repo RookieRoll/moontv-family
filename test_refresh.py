@@ -15,15 +15,21 @@ class Family(unittest.TestCase):
         self.assertEqual(list(r.extract(rows)), [api])
         self.assertEqual(list(r.extract({'api_site':{'a':rows[0]}})), [api])
 
-    def test_reject(self):
-        for key, value in [('type_name',''),('vod_name','未收录'),('vod_year','2025'),
-                           ('vod_remarks','R18'),('vod_play_url','1$http://example.org/a.m3u8')]:
-            self.assertIsNone(r.family.clean({**item,key:value}))
+    def test_direct(self):
+        data = r.config({'a':api})
+        self.assertEqual(data['api_site']['a']['api'],api)
+        with self.assertRaises(ValueError):
+            r.config({'a':'http://127.0.0.1:18765/test'})
 
-    def test_direct_id(self):
-        data = lambda _: {'list':[item,dict(item,vod_id=6,vod_remarks='18+')]}
-        self.assertEqual(r.family.query(api,{'ids':'6'},data), [])
-        self.assertEqual(len(r.family.query(api,{'wd':'哪吒'},data)),1)
+    def test_no_title_list(self):
+        row = dict(item,vod_name='西游记测试样本')
+        with patch.object(r,'read_json',return_value={'list':[row]}):
+            self.assertEqual(len(list(r.sample(api,wd='西游记'))),1)
+            self.assertFalse(list(r.sample(api,ids='6')))
+
+    def test_reject_specialist(self):
+        with patch.object(r,'read_json',return_value={'class':[{'type_name':'R18'}]}):
+            self.assertEqual(r.probe(api),('分类',None))
 
     def test_private(self):
         with patch.object(r.socket,'gethostbyname',return_value='127.0.0.1'):
