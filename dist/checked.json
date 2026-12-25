@@ -144,6 +144,10 @@
     "src339d67c00a43": {
       "name": "www.huyaapi.com",
       "api": "https://www.huyaapi.com/api.php/provide/vod"
+    },
+    "src6366f2d68858": {
+      "name": "量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
     }
   },
   "custom_category": []

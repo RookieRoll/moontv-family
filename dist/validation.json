@@ -1,18 +1,20 @@
 {
-  "utc": "2026-12-25T01:18:16.982247+00:00",
-  "commit": "cb30c6b34dde4faf404e9362ebec53c0b882e497",
+  "utc": "2026-12-25T01:22:46.733185+00:00",
+  "commit": "ae3e969b1ab21835cfcca824f6817bc988946ce3",
   "discovery": true,
-  "feeds": 9,
-  "candidates": 88,
+  "feeds": 5,
+  "candidates": 80,
   "results": {
     "通过": 3,
-    "分类": 36,
-    "播放清单": 25,
-    "搜索": 16,
-    "分片响应": 8
+    "播放清单": 26,
+    "分片响应": 8,
+    "分类": 27,
+    "搜索": 16
   },
+  "recommended": 3,
+  "checked": 37,
   "reference": 28,
-  "reference_full": 18,
+  "reference_full": 19,
   "reference_recommended": 1,
   "health": {
     "family3": {
@@ -31,18 +33,6 @@
       "name": "爱奇艺",
       "status": "备用"
     },
-    "srcfe291fd8d754": {
-      "name": "豆瓣资源",
-      "status": "分类未通过"
-    },
-    "src361de0f46352": {
-      "name": "茅台资源",
-      "status": "搜索未通过"
-    },
-    "src31c573e633aa": {
-      "name": "卧龙资源",
-      "status": "分类未通过"
-    },
     "src10ee9009c31a": {
       "name": "iKun资源",
       "status": "备用"
@@ -50,14 +40,6 @@
     "src844abbae184c": {
       "name": "电影天堂",
       "status": "备用"
-    },
-    "srcd6abf09efcd4": {
-      "name": "猫眼资源",
-      "status": "分类未通过"
-    },
-    "src6366f2d68858": {
-      "name": "量子资源",
-      "status": "分类未通过"
     },
     "src1e24f6974f64": {
       "name": "极速资源",
@@ -75,21 +57,9 @@
       "name": "暴风资源",
       "status": "备用"
     },
-    "src2d16563dc730": {
-      "name": "最大资源",
-      "status": "搜索未通过"
-    },
-    "srcbfa23ac81653": {
-      "name": "无尽资源",
-      "status": "搜索未通过"
-    },
     "src5c43ddcfd4d9": {
       "name": "新浪资源",
       "status": "备用"
-    },
-    "srca99acd4e73e5": {
-      "name": "旺旺资源",
-      "status": "分类未通过"
     },
     "src6a2f55963674": {
       "name": "速播资源",
@@ -98,10 +68,6 @@
     "src8014a71db8da": {
       "name": "金鹰点播",
       "status": "备用"
-    },
-    "src5a69484ce0ff": {
-      "name": "飘零资源",
-      "status": "分类未通过"
     },
     "srce07039e4e832": {
       "name": "U酷影视",
@@ -130,10 +96,6 @@
     "src59763684b36e": {
       "name": "百度云zy",
       "status": "备用"
-    },
-    "src45de1a4dd824": {
-      "name": "艾旦影视",
-      "status": "分类未通过"
     },
     "src3d5f0961d868": {
       "name": "api.ukuapi.com",
@@ -198,15 +160,53 @@
     "src339d67c00a43": {
       "name": "www.huyaapi.com",
       "status": "备用"
+    },
+    "srcfe291fd8d754": {
+      "name": "豆瓣资源",
+      "status": "分类未通过"
+    },
+    "src361de0f46352": {
+      "name": "茅台资源",
+      "status": "搜索未通过"
+    },
+    "src31c573e633aa": {
+      "name": "卧龙资源",
+      "status": "分类未通过"
+    },
+    "srcd6abf09efcd4": {
+      "name": "猫眼资源",
+      "status": "分类未通过"
+    },
+    "src6366f2d68858": {
+      "name": "量子资源",
+      "status": "备用"
+    },
+    "src2d16563dc730": {
+      "name": "最大资源",
+      "status": "搜索未通过"
+    },
+    "srcbfa23ac81653": {
+      "name": "无尽资源",
+      "status": "搜索未通过"
+    },
+    "srca99acd4e73e5": {
+      "name": "旺旺资源",
+      "status": "分类未通过"
+    },
+    "src5a69484ce0ff": {
+      "name": "飘零资源",
+      "status": "分类未通过"
+    },
+    "src45de1a4dd824": {
+      "name": "艾旦影视",
+      "status": "分类未通过"
     }
   },
-  "sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
-  "full_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
-  "recommended": 3,
-  "checked": 36,
   "retained": 28,
   "merged": 46,
   "added": 18,
+  "sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+  "full_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
   "merged_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
   "recommended_sha256": "8165207ec06ad1b8d1ad184ec5f8f36912a79d327c6e980b7ed1e06b8219eafb"
 }

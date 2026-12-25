@@ -1,5 +1,217 @@
 [
   {
+    "utc": "2026-12-25T01:22:46.733185+00:00",
+    "commit": "ae3e969b1ab21835cfcca824f6817bc988946ce3",
+    "discovery": true,
+    "feeds": 5,
+    "candidates": 80,
+    "results": {
+      "通过": 3,
+      "播放清单": 26,
+      "分片响应": 8,
+      "分类": 27,
+      "搜索": 16
+    },
+    "recommended": 3,
+    "checked": 37,
+    "reference": 28,
+    "reference_full": 19,
+    "reference_recommended": 1,
+    "health": {
+      "family3": {
+        "name": "360 资源",
+        "status": "推荐"
+      },
+      "family104": {
+        "name": "api.changzhang.tv",
+        "status": "推荐"
+      },
+      "srce86eec9ebd28": {
+        "name": "360zy.com",
+        "status": "推荐"
+      },
+      "srcb36cb234dc3d": {
+        "name": "爱奇艺",
+        "status": "备用"
+      },
+      "src10ee9009c31a": {
+        "name": "iKun资源",
+        "status": "备用"
+      },
+      "src844abbae184c": {
+        "name": "电影天堂",
+        "status": "备用"
+      },
+      "src1e24f6974f64": {
+        "name": "极速资源",
+        "status": "备用"
+      },
+      "src5ffb6e9a093b": {
+        "name": "魔都资源",
+        "status": "备用"
+      },
+      "srccceade9413d9": {
+        "name": "非凡资源",
+        "status": "备用"
+      },
+      "src8e529b20899a": {
+        "name": "暴风资源",
+        "status": "备用"
+      },
+      "src5c43ddcfd4d9": {
+        "name": "新浪资源",
+        "status": "备用"
+      },
+      "src6a2f55963674": {
+        "name": "速播资源",
+        "status": "备用"
+      },
+      "src8014a71db8da": {
+        "name": "金鹰点播",
+        "status": "备用"
+      },
+      "srce07039e4e832": {
+        "name": "U酷影视",
+        "status": "备用"
+      },
+      "srcfc4bc5d92b09": {
+        "name": "光速资源",
+        "status": "备用"
+      },
+      "src790172e095ca": {
+        "name": "红牛资源",
+        "status": "备用"
+      },
+      "srcb7990671ab43": {
+        "name": "魔都动漫",
+        "status": "备用"
+      },
+      "src696d3e1521a8": {
+        "name": "如意资源",
+        "status": "备用"
+      },
+      "srcbd3c0500399a": {
+        "name": "豪华资源",
+        "status": "备用"
+      },
+      "src59763684b36e": {
+        "name": "百度云zy",
+        "status": "备用"
+      },
+      "src3d5f0961d868": {
+        "name": "api.ukuapi.com",
+        "status": "备用"
+      },
+      "srcfd46d56492b1": {
+        "name": "api.zeqaht.com",
+        "status": "备用"
+      },
+      "srcf4d225c71365": {
+        "name": "app.bfzyapi.com",
+        "status": "备用"
+      },
+      "srcd34ce5f81d49": {
+        "name": "bfzy2.tv",
+        "status": "备用"
+      },
+      "srcd48b3a506f7b": {
+        "name": "cj.ffzyapi.com",
+        "status": "备用"
+      },
+      "srcc95160479ba0": {
+        "name": "cj.lziapi.com",
+        "status": "备用"
+      },
+      "srcd3ec72615c7c": {
+        "name": "dd.jzcbed.xyz",
+        "status": "备用"
+      },
+      "src060324185727": {
+        "name": "ffzy5.tv",
+        "status": "备用"
+      },
+      "src74a118661543": {
+        "name": "huyazy.net",
+        "status": "备用"
+      },
+      "srcddda44abbd97": {
+        "name": "jinyingzy.com",
+        "status": "备用"
+      },
+      "src8d82ffa7f989": {
+        "name": "jyzyapi.com",
+        "status": "备用"
+      },
+      "src41101a09aaed": {
+        "name": "lzizy8.com",
+        "status": "备用"
+      },
+      "src93e686dedef3": {
+        "name": "mdzyapi.com",
+        "status": "备用"
+      },
+      "src9374d86c798e": {
+        "name": "subocj.com",
+        "status": "备用"
+      },
+      "srcc4cb63512ec7": {
+        "name": "www.hongniuzy3.com",
+        "status": "备用"
+      },
+      "src339d67c00a43": {
+        "name": "www.huyaapi.com",
+        "status": "备用"
+      },
+      "srcfe291fd8d754": {
+        "name": "豆瓣资源",
+        "status": "分类未通过"
+      },
+      "src361de0f46352": {
+        "name": "茅台资源",
+        "status": "搜索未通过"
+      },
+      "src31c573e633aa": {
+        "name": "卧龙资源",
+        "status": "分类未通过"
+      },
+      "srcd6abf09efcd4": {
+        "name": "猫眼资源",
+        "status": "分类未通过"
+      },
+      "src6366f2d68858": {
+        "name": "量子资源",
+        "status": "备用"
+      },
+      "src2d16563dc730": {
+        "name": "最大资源",
+        "status": "搜索未通过"
+      },
+      "srcbfa23ac81653": {
+        "name": "无尽资源",
+        "status": "搜索未通过"
+      },
+      "srca99acd4e73e5": {
+        "name": "旺旺资源",
+        "status": "分类未通过"
+      },
+      "src5a69484ce0ff": {
+        "name": "飘零资源",
+        "status": "分类未通过"
+      },
+      "src45de1a4dd824": {
+        "name": "艾旦影视",
+        "status": "分类未通过"
+      }
+    },
+    "retained": 28,
+    "merged": 46,
+    "added": 18,
+    "sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+    "full_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+    "merged_sha256": "28db0fde0bbf871487447896f93c95ffc1094c3103c1cfdb6de4e2a38185ad93",
+    "recommended_sha256": "8165207ec06ad1b8d1ad184ec5f8f36912a79d327c6e980b7ed1e06b8219eafb"
+  },
+  {
     "utc": "2026-12-25T01:18:16.982247+00:00",
     "commit": "cb30c6b34dde4faf404e9362ebec53c0b882e497",
     "discovery": true,
