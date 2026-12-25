@@ -1,0 +1,30 @@
+{
+  "cache_time": 3600,
+  "api_site": {
+    "family3": {
+      "name": "家庭 · 360zyzz.com",
+      "api": "http://127.0.0.1:18765/family3"
+    },
+    "family104": {
+      "name": "家庭 · api.changzhang.tv",
+      "api": "http://127.0.0.1:18765/family104"
+    },
+    "family116": {
+      "name": "家庭 · mujiziyuan.com",
+      "api": "http://127.0.0.1:18765/family116"
+    },
+    "srcb7990671ab43": {
+      "name": "家庭 · caiji.moduapi.cc",
+      "api": "http://127.0.0.1:18765/srcb7990671ab43"
+    },
+    "src6366f2d68858": {
+      "name": "家庭 · cj.lzcaiji.com",
+      "api": "http://127.0.0.1:18765/src6366f2d68858"
+    },
+    "src41101a09aaed": {
+      "name": "家庭 · lzizy8.com",
+      "api": "http://127.0.0.1:18765/src41101a09aaed"
+    }
+  },
+  "custom_category": []
+}
