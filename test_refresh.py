@@ -52,7 +52,7 @@ class Family(unittest.TestCase):
         self.assertEqual(chosen,{'a':api})
 
     def test_no_overwrite(self):
-        with patch.object(r,'fetch',return_value=(r.encode58(json.dumps({'api_site':{'a':{'api':api}}}).encode()), '')), patch.object(r,'reference',return_value={api:'样例'}), patch.object(r,'discover',return_value=([],0)), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
+        with patch.object(r,'fetch',return_value=(r.encode58(json.dumps({'api_site':{'a':{'api':api}}}).encode()), '')), patch.object(r,'reference',return_value={api:'样例'}), patch.object(r,'discover',return_value=({},{},[])), patch.object(r,'probe',return_value=('搜索',None)), patch.object(r,'build') as build:
             with self.assertRaises(SystemExit):
                 r.main()
             build.assert_not_called()

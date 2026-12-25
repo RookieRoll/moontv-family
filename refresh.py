@@ -90,14 +90,19 @@ def read_json(link):
 
 def extract(doc):
     if isinstance(doc, dict):
-        doc = doc.get('api_site', doc.get('sources', []))
+        doc = doc.get('api_site', doc.get('sources', doc.get('sites', doc.get('apiSites', []))))
     if isinstance(doc, dict):
         doc = doc.values()
     for row in doc:
         if not isinstance(row, dict):
             continue
-        api = str(row.get('api') or row.get('url') or '').rstrip('/')
-        label = str(row.get('name', '')) + api
+        if str(row.get('type','')) in ('3','4') or row.get('jar'):
+            continue
+        api = str(row.get('api') or row.get('url') or row.get('apiUrl') or '').strip().rstrip('/')
+        api = re.sub('^http://','https://',api)
+        if not api.startswith('https://'):
+            continue
+        label = str(row.get('name', '')) + str(row.get('key','')) + api
         if (API.fullmatch(api) and not BAD.search(label) and not RISK.search(label)
                 and not any(row.get(k) for k in ('adult', 'is_adult', 'isAdult', 'nsfw', 'isNSFW', 'is_nsfw'))):
             yield api
@@ -141,26 +146,110 @@ def reference(text):
     return result
 
 
-def discover():
-    feeds = list(FEEDS)
+RAW = 'https://raw.githubusercontent.com/'
+GITEE = 'https://gitee.com/'
+EXTRA = {
+    'GitHub MoonTV': [
+        '666zmy/moontv-v0/main/config.json',
+        'hailowell/MoonTvConfig/main/LunaTv-config.json',
+        'shijianus/moontv-source/main/config-tv.json',
+        'shijianus/moontv-source/main/config-movie.json',
+        'shijianus/moontv-source/main/config-variety.json',
+    ],
+    'GitHub TVBox': [
+        'jiusanzhou/tvbox/main/tvbox.json', 'kyp126/TVBox/main/vip.json',
+        'jinenge/tvbox/main/tvbox.json', 'qist/tvbox/master/0821.json',
+        'kjxhb/tvbox/main/tvbox.json', 'qist/tvbox/master/jsm.json',
+    ],
+    'Gitee TVBox': [
+        'andyszou/tvbox/raw/master/catbox.json',
+        'edimax/maotv/raw/master/tvbox.json',
+        'H_MF/tv/raw/main/tvbox.json',
+    ],
+}
+QUERIES = {
+    'libretv-sources': ('libretv-sources.json','sources.json'),
+    'moontv-source': ('config.json','config-movie.json'),
+    'lunatv-config': ('jin18.txt','config.json'),
+    'tvbox-config': ('tvbox.json','config.json'),
+}
+
+
+def parse_feed(text):
+    text = text.lstrip('\ufeff').strip()
+    if not text.startswith(('[','{')):
+        return decode58(text)
     try:
-        result = read_json('https://api.github.com/search/repositories?q=libretv-sources+in:name&sort=updated&per_page=5')
-        for repo in result['items']:
-            name, branch = repo['full_name'], repo['default_branch']
-            if re.fullmatch(r'[\w.-]+/[\w.-]+/[\w.-]+', name+'/'+branch):
-                feeds.append(f'{name}/{branch}/libretv-sources.json')
-    except Exception:
-        print('仓库搜索未完成，继续核验固定清单')
-    found, count = set(), 0
-    for path in dict.fromkeys(feeds):
-        try:
-            entries = set(extract(read_json('https://raw.githubusercontent.com/'+path)))
-            if entries:
-                found.update(sorted(entries)[:80])
-                count += 1
-        except Exception:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Ignore JSONC comments and trailing commas, never evaluate JavaScript.
+        tokens = r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/|,(?=\s*[\]}])'
+        for _ in range(2):
+            text = re.sub(tokens,lambda m:m[0] if m[0].startswith('"') else ' ',text,flags=re.S)
+        return json.loads(text)
+
+
+def search_feeds(keyword):
+    links = []
+    params = url.urlencode(dict(q=keyword+' in:name',sort='updated',per_page=12))
+    data = read_json('https://api.github.com/search/repositories?'+params)
+    for repo in data['items']:
+        path = repo['full_name']+'/'+repo['default_branch']
+        if not re.fullmatch(r'[\w.-]+/[\w.-]+/[\w.-]+',path) or RISK.search(path) or BAD.search(path):
             continue
-    return sorted(found)[:150], count
+        links.extend(RAW+path+'/'+filename for filename in QUERIES[keyword])
+    return links
+
+
+def read_feed(link):
+    try:
+        return list(extract(parse_feed(fetch(link)[0])))
+    except Exception:
+        return None
+
+
+def discover():
+    links = {}
+    for path in FEEDS:
+        channel = 'GitHub LibreTV' if 'libretv' in path.lower() else 'GitHub MoonTV'
+        links[RAW+path] = channel
+    for channel, paths in EXTRA.items():
+        for path in paths:
+            links[(GITEE if channel.startswith('Gitee') else RAW)+path] = channel
+    failed = []
+    for keyword in QUERIES:
+        try:
+            for link in search_feeds(keyword):
+                links.setdefault(link,'GitHub 搜索 '+keyword)
+        except Exception:
+            failed.append(keyword)
+    owners, channels = {}, {}
+    with futures.ThreadPoolExecutor(8) as workers:
+        for channel, rows in zip(links.values(), workers.map(read_feed,links)):
+            stats = channels.setdefault(channel,Counter(attempts=0,readable=0,feeds=0,
+                                                        found=0,unique=0,duplicates=0,added=0))
+            stats['attempts'] += 1
+            if rows is None:
+                continue
+            stats['readable'] += 1
+            stats['feeds'] += bool(rows)
+            stats['found'] += len(rows)
+            for api in rows:
+                if api in owners:
+                    stats['duplicates'] += 1
+                else:
+                    owners[api] = channel
+                    stats['unique'] += 1
+    return owners, channels, failed
+
+
+def discovery_report(owners, channels, failed, prior, current):
+    new = set(current)-set(prior)
+    for api in new.intersection(owners):
+        channels[owners[api]]['added'] += 1
+    return dict(channels=channels, failed_searches=failed, discovered=len(owners),
+                new_candidates=len(set(owners)-set(prior)), published_new=len(new),
+                other_additions=len(new-set(owners)))
 
 
 class SegmentError(Exception):
@@ -332,7 +421,9 @@ def main():
     if not labels:
         raise SystemExit('参考清单不可用，保留上次发布')
     collect = os.getenv('DISCOVER')=='yes' or not previous
-    found, feeds = discover() if collect else ([],0)
+    owners, channels, failed = discover() if collect else ({},{},[])
+    feeds = sum(v['feeds'] for v in channels.values())
+    found = sorted(owners)
     for api in list(labels)+found:
         if api not in pool.values():
             pool['src'+hashlib.sha256(api.encode()).hexdigest()[:12]] = api
@@ -352,6 +443,10 @@ def main():
     print(dump({k:v for k,v in report.items() if k!='health'}))
     if (collect and not feeds) or not eligible(previous, selected) or not eligible(prior_full,full):
         raise SystemExit('验证结果不足，保留上次发布')
+    if collect:
+        prior = set(existing('moontv.json').values())
+        current = {x['api'] for x in merged_config(base,full,labels)['api_site'].values()}
+        report['discovery_stats'] = discovery_report(owners,channels,failed,prior,current)
     build(DIST, selected, full, labels, report, base)
 
 
