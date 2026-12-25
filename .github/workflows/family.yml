@@ -26,16 +26,37 @@ jobs:
       - name: 离线测试
         run: python3 -B -m unittest -v
       - name: 收集与检测
+        id: collect
+        continue-on-error: true
+        timeout-minutes: 12
         env:
           DISCOVER: ${{ (github.event_name != 'schedule' || github.event.schedule == '37 19 * * 5') && 'yes' || 'no' }}
         run: python3 -B refresh.py
+      - name: 检测全量订阅并生成健康报告
+        env:
+          RESULT: ${{ steps.collect.outcome }}
+        run: |
+          if [ "$RESULT" = success ]; then
+            python3 -B health.py
+          else
+            python3 -B health.py --previous
+          fi
       - name: 一次提交发布
         env:
+          RESULT: ${{ steps.collect.outcome }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/checked.json dist/retained.json dist/recommended.json dist/recommended.txt dist/moontv.json dist/moontv.txt dist/full.json dist/full.txt dist/merged.json dist/merged.txt dist/validation.json dist/history.json
-          git commit -m '更新直连影视源订阅和检测报告'
+          git add -- README.md dist/health.json
+          if [ "$RESULT" = success ]; then
+            git add -- dist/checked.json dist/retained.json dist/recommended.json dist/recommended.txt dist/moontv.json dist/moontv.txt dist/full.json dist/full.txt dist/merged.json dist/merged.txt dist/validation.json dist/history.json
+          fi
+          git diff --cached --quiet && exit 0
+          git commit -m '更新每日影视源健康报告与已验证订阅'
           gh auth setup-git
           git push origin HEAD:main
+
+      - name: 标记订阅更新失败
+        if: steps.collect.outcome != 'success'
+        run: exit 1

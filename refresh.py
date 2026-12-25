@@ -52,14 +52,16 @@ def fetch(link, method='GET'):
     for _ in range(4):
         parsed = url.urlsplit(link)
         host = parsed.hostname
-        if (parsed.scheme != 'https' or not host or parsed.username is not None
+        plain = parsed.scheme == 'http' and host == 'caiji.dyttzyapi.com' and parsed.path == '/api.php/provide/vod'
+        if ((parsed.scheme != 'https' and not plain) or not host or parsed.username is not None
                 or parsed.port not in (None, 443) or '.' not in host):
             raise ValueError('URL')
         ip = socket.gethostbyname(host)
         if not ipaddress.ip_address(ip).is_global:
             raise ValueError('network')
-        conn = http.client.HTTPSConnection(host, timeout=7)
-        conn._create_connection = lambda addr, timeout, *args: socket.create_connection((ip, 443), timeout)
+        port = 80 if plain else 443
+        conn = (http.client.HTTPConnection if plain else http.client.HTTPSConnection)(host, port, timeout=7)
+        conn._create_connection = lambda addr, timeout, *args: socket.create_connection((ip, port), timeout)
         try:
             path = url.urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
             conn.request(method, path, headers={'User-Agent': 'MoonTV-Family/1.0'})
@@ -161,6 +163,27 @@ def discover():
     return sorted(found)[:150], count
 
 
+class SegmentError(Exception):
+    pass
+
+
+def playable(playback):
+    link = re.search(r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?',playback).group()
+    for _ in range(3):
+        text, base = fetch(link)
+        if not text.lstrip().startswith('#EXTM3U'):
+            break
+        link = url.urljoin(base, next(x.strip() for x in text.splitlines()
+                                     if x.strip() and not x.startswith('#')))
+        if '#EXTINF:' in text:
+            try:
+                fetch(link, 'HEAD')
+            except Exception as exc:
+                raise SegmentError from exc
+            return True
+    return False
+
+
 def probe(api):
     if not API.fullmatch(api) or RISK.search(api) or BAD.search(api):
         return '来源排除', None
@@ -188,17 +211,10 @@ def probe(api):
                     continue
                 stage = '播放清单'
                 best = stage
-                link = re.search(r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?',playback).group()
-                for _ in range(3):
-                    text, base = fetch(link)
-                    if not text.lstrip().startswith('#EXTM3U'):
-                        break
-                    link = url.urljoin(base, next(x.strip() for x in text.splitlines()
-                                                 if x.strip() and not x.startswith('#')))
-                    if '#EXTINF:' in text:
-                        stage = best = '分片响应'
-                        fetch(link, 'HEAD')
-                        return '通过', (title, key)
+                if playable(playback):
+                    return '通过', (title,key)
+            except SegmentError:
+                stage = best = '分片响应'
             except Exception:
                 continue
         stage = best if best != "搜索" else stage
@@ -262,6 +278,11 @@ def merged_config(base, full, labels):
 def build(target, sources, full, labels, report, base):
     target.mkdir(exist_ok=True)
     merged = merged_config(base,full,labels)
+    previous_sites = load(target/'moontv.json')['api_site']
+    current = merged['api_site']
+    for key, row in previous_sites.items():
+        if key not in current and row['api'] not in {v['api'] for v in current.values()}:
+            current[key] = row
     report.update(retained=len(base['api_site']), merged=len(merged['api_site']),
                   added=len(merged['api_site'])-len(base['api_site']))
     for name, cfg in [('moontv',merged),('full',merged),('merged',merged),
