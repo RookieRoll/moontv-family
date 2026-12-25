@@ -1,18 +1,16 @@
 {
-  "utc": "2026-12-25T00:52:29.175543+00:00",
-  "commit": "d73ac1a09923ad0e9a73e2d8abefcdd60535949d",
+  "utc": "2026-12-25T01:01:03.705924+00:00",
+  "commit": "2d1c11ec06d9df75a78fe30042b009e349f1edbd",
   "discovery": true,
-  "feeds": 9,
-  "candidates": 85,
+  "feeds": 5,
+  "candidates": 69,
   "results": {
-    "通过": 6,
-    "分类": 29,
-    "同名同编号去重": 6,
-    "播放清单": 19,
-    "搜索": 20,
-    "分片响应": 5
+    "通过": 3,
+    "分类": 24,
+    "分片响应": 7,
+    "播放清单": 23,
+    "搜索": 12
   },
-  "sources": 6,
-  "baseline": "ceecda6878c68aad14befd2109510296a7ce517c",
-  "sha256": "5dea275ff8c0c35bdf19c46b218b80327ef97100cefee5cc76ab48fe1ddc35e9"
+  "sources": 3,
+  "sha256": "59f651706c6409d5e436adc4a0db0472538a6ca6c98691c3ca449b1933252130"
 }

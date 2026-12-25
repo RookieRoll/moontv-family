@@ -9,21 +9,9 @@
       "name": "api.changzhang.tv",
       "api": "https://api.changzhang.tv/api.php/provide/vod"
     },
-    "family116": {
-      "name": "mujiziyuan.com",
-      "api": "https://mujiziyuan.com/api.php/provide/vod"
-    },
-    "srcb7990671ab43": {
-      "name": "caiji.moduapi.cc",
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod"
-    },
-    "src6366f2d68858": {
-      "name": "cj.lzcaiji.com",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
-    },
-    "src41101a09aaed": {
-      "name": "lzizy8.com",
-      "api": "https://lzizy8.com/api.php/provide/vod"
+    "srce86eec9ebd28": {
+      "name": "360zy.com",
+      "api": "https://360zy.com/api.php/provide/vod"
     }
   },
   "custom_category": []
