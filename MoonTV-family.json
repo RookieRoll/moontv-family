@@ -1,0 +1,18 @@
+{
+  "cache_time": 3600,
+  "api_site": {
+    "family3": {
+      "name": "家庭 · 360 资源",
+      "api": "http://127.0.0.1:18765/family3"
+    },
+    "family104": {
+      "name": "家庭 · 厂长",
+      "api": "http://127.0.0.1:18765/family104"
+    },
+    "family116": {
+      "name": "家庭 · 母鸡",
+      "api": "http://127.0.0.1:18765/family116"
+    }
+  },
+  "custom_category": []
+}
