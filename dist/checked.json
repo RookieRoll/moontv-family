@@ -17,6 +17,14 @@
       "name": "iKun资源",
       "api": "https://ikunzyapi.com/api.php/provide/vod"
     },
+    "src68dd0e1f2a3e": {
+      "name": "caiji.xgzyapi.com",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
+    },
+    "srcc60a55964952": {
+      "name": "cdn.dzzyapi.com",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
+    },
     "srcb36cb234dc3d": {
       "name": "爱奇艺",
       "api": "https://iqiyizyapi.com/api.php/provide/vod"
@@ -157,21 +165,9 @@
       "name": "caiji.jjzyapi.com",
       "api": "https://caiji.jjzyapi.com/api.php/provide/vod"
     },
-    "srcc95160479ba0": {
-      "name": "cj.lziapi.com",
-      "api": "https://cj.lziapi.com/api.php/provide/vod"
-    },
     "srce04d0c662e5a": {
       "name": "dyttzy5.tv",
       "api": "https://dyttzy5.tv/api.php/provide/vod"
-    },
-    "src3800a8080bec": {
-      "name": "ffzy.tv",
-      "api": "https://ffzy.tv/api.php/provide/vod"
-    },
-    "src89905729db4c": {
-      "name": "ffzy1.tv",
-      "api": "https://ffzy1.tv/api.php/provide/vod"
     },
     "srce69a581d15ee": {
       "name": "haohuazy.com",
@@ -192,6 +188,98 @@
     "src23390d6832ba": {
       "name": "www.jisuziyuan.com",
       "api": "https://www.jisuziyuan.com/api.php/provide/vod"
+    },
+    "srcb74475fbe9f9": {
+      "name": "bf.xoxowin86cisyap.com",
+      "api": "https://bf.xoxowin86cisyap.com/api.php/provide/vod"
+    },
+    "src28dafa13aca6": {
+      "name": "bfzy1.tv",
+      "api": "https://bfzy1.tv/api.php/provide/vod"
+    },
+    "src5673099f433c": {
+      "name": "by.bfzyapi.com",
+      "api": "https://by.bfzyapi.com/api.php/provide/vod"
+    },
+    "src9785cb8c764b": {
+      "name": "bycj.rytvapi.com",
+      "api": "https://bycj.rytvapi.com/api.php/provide/vod"
+    },
+    "srcf939d4943320": {
+      "name": "ffzy3.tv",
+      "api": "https://ffzy3.tv/api.php/provide/vod"
+    },
+    "src78d87e9dc610": {
+      "name": "ffzy4.tv",
+      "api": "https://ffzy4.tv/api.php/provide/vod"
+    },
+    "src222a6e6201b1": {
+      "name": "jisuziyuan.com",
+      "api": "https://jisuziyuan.com/api.php/provide/vod"
+    },
+    "src22b685a5d825": {
+      "name": "jisuzy.com",
+      "api": "https://jisuzy.com/api.php/provide/vod"
+    },
+    "srcec9b4ff0a6f2": {
+      "name": "jisuzy.tv",
+      "api": "https://jisuzy.tv/api.php/provide/vod"
+    },
+    "src700ff3c85137": {
+      "name": "jszyapicj.com",
+      "api": "https://jszyapicj.com/api.php/provide/vod"
+    },
+    "srcd784e93f2ce1": {
+      "name": "lzizy.net",
+      "api": "https://lzizy.net/api.php/provide/vod"
+    },
+    "src70b8aeb2b8d8": {
+      "name": "lzizy1.com",
+      "api": "https://lzizy1.com/api.php/provide/vod"
+    },
+    "src60a38ddcd8e0": {
+      "name": "lzizy2.com",
+      "api": "https://lzizy2.com/api.php/provide/vod"
+    },
+    "src0e684ef759f3": {
+      "name": "lzizy3.com",
+      "api": "https://lzizy3.com/api.php/provide/vod"
+    },
+    "srcc5514b3da5d5": {
+      "name": "lzizy4.com",
+      "api": "https://lzizy4.com/api.php/provide/vod"
+    },
+    "src53a50169879f": {
+      "name": "lzizy5.com",
+      "api": "https://lzizy5.com/api.php/provide/vod"
+    },
+    "src7e1029c5fdff": {
+      "name": "lzzyapi.com",
+      "api": "https://lzzyapi.com/api.php/provide/vod"
+    },
+    "src7d753f8cc986": {
+      "name": "qp.69mini.com",
+      "api": "https://qp.69mini.com/api.php/provide/vod"
+    },
+    "srcc581c50b2fe4": {
+      "name": "www.cmov.cn",
+      "api": "https://www.cmov.cn/api.php/provide/vod"
+    },
+    "srccbfe860495b2": {
+      "name": "www.lzzy.tv",
+      "api": "https://www.lzzy.tv/api.php/provide/vod"
+    },
+    "src669206549ca5": {
+      "name": "www.moduzy.com",
+      "api": "https://www.moduzy.com/api.php/provide/vod"
+    },
+    "srce1a8da3676ca": {
+      "name": "www.suboziyuan.net",
+      "api": "https://www.suboziyuan.net/api.php/provide/vod"
+    },
+    "src0d53bf790d17": {
+      "name": "xifanys.com",
+      "api": "https://xifanys.com/api.php/provide/vod"
     }
   },
   "custom_category": []
