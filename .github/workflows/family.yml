@@ -1,0 +1,41 @@
+name: MoonTV family
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['dist/**', 'README.md']
+  workflow_dispatch:
+  schedule:
+    - cron: '37 19 * * 0-4,6'
+    - cron: '37 19 * * 5'
+
+permissions:
+  contents: write
+concurrency:
+  group: family-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 离线测试
+        run: python3 -B -m unittest -v
+      - name: 收集与检测
+        env:
+          DISCOVER: ${{ (github.event_name != 'schedule' || github.event.schedule == '37 19 * * 5') && 'yes' || 'no' }}
+        run: python3 -B refresh.py
+      - name: 一次提交发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/MoonTV-family.zip dist/MoonTV-family.json dist/sources.json dist/report.json
+          git commit -m '更新家庭点播配置和检测报告'
+          gh auth setup-git
+          git push origin HEAD:main

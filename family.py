@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parent
 def load(name):
  return json.loads((root/name).read_bytes())
 titles=load('titles.json')
-deny=re.compile('伦理|倫理|理论片|成人|三级|三級|写真|福利|里番|情色|色情|肉番|无码|性欲|性爱|性侵|淫|裸露|18禁|18岁以上|限制级|R18|18[+]|AV女优|adult|porn|hentai|🔞',re.I)
+deny=re.compile(r'伦理|倫理|理论片|成人|三级|三級|写真|福利|里番|情色|色情|肉番|无码|性欲|性爱|性侵|淫|裸露|18禁|18岁以上|限制级|R18|18[+]|AV女优|adult|porn|hentai|🔞',re.I)
 genre=re.compile('动画|动漫|国创|儿童|卡通|喜剧|剧情|科幻|家庭|奇幻|动作|冒险|纪录|国产剧|大陆剧|香港剧|港剧|台剧|日剧|韩剧|欧美剧|美剧|连续剧|综艺|电影|电视剧|悬疑|古装|武侠|爱情|历史|战争|励志|教育|音乐|传记|运动|日漫|美漫')
 def clean(x):
  name=x.get('vod_name','')
@@ -23,7 +23,7 @@ def clean(x):
   if episodes:
    return dict(vod_id=x['vod_id'],vod_name=name,vod_year=year,type_name=genre.search(cat).group(),type_id=x.get('type_id',0),vod_pic='',vod_content='',vod_remarks='',vod_play_from='m3u8',vod_play_url='#'.join(episodes))
 
-def query(url,q):
+def query(url,q,loader=None):
  ids=q.get('ids','')
  wd=q.get('wd','').strip()
  if ids:
@@ -33,8 +33,12 @@ def query(url,q):
   if not wd or not any(wd.lower() in n.lower() for n in titles):return []
   args=dict(ac='detail',wd=wd)
   if int(q.get('pg','1'))>1:args['pg']=min(100,int(q['pg']))
- with u.urlopen(url+'?'+p.urlencode(args),timeout=8) as r:
-  data=json.loads(r.read(4000000))
+ link=url+'?'+p.urlencode(args)
+ if loader:
+  data=loader(link)
+ else:
+  with u.urlopen(link,timeout=8) as r:
+   data=json.loads(r.read(4000000))
  rows=[]
  for x in data['list']:
   item=clean(x)
@@ -66,4 +70,3 @@ if __name__=='__main__':
   print('MoonTV 127.0.0.1:18765   Ctrl+C 停止')
   try:server.serve_forever()
   except KeyboardInterrupt:pass
-
