@@ -25,24 +25,10 @@ def measure(api):
                             for x in doc['list'])
     except Exception:
         pass
-    for word in r.SAMPLES:
-        try:
-            hits = list(r.sample(api,wd=word))
-        except Exception:
-            continue
-        if not hits:
-            continue
-        result['search'] = True
-        result['playback'] = False
-        for title,key,_ in hits[:2]:
-            try:
-                name, _, links = next(r.sample(api,ids=key))
-                if name == title and r.playable(links):
-                    result['playback'] = True
-                    break
-            except Exception:
-                continue
-        break
+    stage,_ = r.check_titles(api,{})
+    result['search'] = stage != '搜索'
+    if result['search']:
+        result['playback'] = stage == '通过'
     return result
 
 
@@ -64,6 +50,9 @@ def update(previous, sites, results, now, run):
         record['success' if result['api'] else 'failure'] += 1
         record['daily'][days[-1]] = result['api']
         record['daily'] = {d:record['daily'][d] for d in days if d in record['daily']}
+        if result['playback'] is not None:
+            record['play_tests'] = record.get('play_tests',0)+1
+            record['play_success'] = record.get('play_success',0)+int(result['playback'])
         record.update(run=run, latest=result)
         records[key] = record
     return dict(updated=now.isoformat(), records=records)

@@ -7,6 +7,7 @@ import json
 import os
 import re
 import socket
+import time
 import urllib.parse as url
 
 from collections import Counter
@@ -266,70 +267,130 @@ class SegmentError(Exception):
     pass
 
 
-def playable(playback):
-    link = re.search(r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?',playback).group()
+def check_line(link):
     for _ in range(3):
         text, base = fetch(link)
-        if not text.lstrip().startswith('#EXTM3U'):
-            break
-        link = url.urljoin(base, next(x.strip() for x in text.splitlines()
-                                     if x.strip() and not x.startswith('#')))
-        if '#EXTINF:' in text:
+        lines = [x.strip() for x in text.splitlines() if x.strip()]
+        if not lines or lines[0] != '#EXTM3U':
+            return False
+        if any(x.startswith('#EXTINF:') for x in lines):
+            marker = '#EXTINF:'
+        else:
+            marker = '#EXT-X-STREAM-INF:'
+        start = next(i for i,x in enumerate(lines) if x.startswith(marker))
+        part = next(x for x in lines[start+1:] if not x.startswith('#'))
+        link = url.urljoin(base,part)
+        if marker == '#EXTINF:':
             try:
-                fetch(link, 'HEAD')
+                fetch(link,'HEAD')
             except Exception as exc:
                 raise SegmentError from exc
             return True
     return False
 
 
-def probe(api):
+def playable(playback):
+    # Prefer distinct providers over consecutive episodes from one provider.
+    pattern = r'https://[^#\s$]+?\.m3u8(?:\?[^#\s$]*)?(?=$|[#\s$])'
+    lines = [list(dict.fromkeys(re.findall(pattern,x,re.I)))[:3] for x in playback.split('$$$')]
+    links = dict.fromkeys(row[i] for i in range(3) for row in lines if len(row)>i)
+    segment_failed = False
+    for link in list(links)[:3]:
+        try:
+            if check_line(link):
+                return True
+        except SegmentError:
+            segment_failed = True
+        except Exception:
+            continue
+    if segment_failed:
+        raise SegmentError
+    return False
+
+
+def check_titles(api, metrics):
+    seen = set()
+    best = '搜索'
+    for word in SAMPLES:
+        try:
+            hits = list(sample(api,wd=word))
+        except Exception:
+            continue
+        for title,key,_ in hits[:2]:
+            if key in seen:
+                continue
+            if len(seen) >= 3:
+                return best,None
+            seen.add(key)
+            if best == '搜索':
+                best = '详情'
+            try:
+                name,_,links = next(sample(api,ids=key))
+                if name != title or not links:
+                    continue
+                if best != '分片响应':
+                    best = '播放清单'
+                metrics['attempts'] = metrics.get('attempts',0)+1
+                if playable(links):
+                    return '通过',(title,key)
+            except SegmentError:
+                best = '分片响应'
+            except Exception:
+                continue
+    return best,None
+
+
+def probe(api, metrics=None):
     if not API.fullmatch(api) or RISK.search(api) or BAD.search(api):
-        return '来源排除', None
-    stage = '分类'
+        return '来源排除',None
+    if metrics is None:
+        metrics = {}
     try:
+        start = time.monotonic()
         categories = read_json(api+'?ac=list')['class']
+        metrics['list_ms'] = round(1000*(time.monotonic()-start))
         normal = {str(x['type_name']) for x in categories if NORMAL.search(str(x['type_name']))
                   and not BAD.search(str(x['type_name']))}
         if len(normal) < 2 or len(normal)*3 < len(categories):
-            return stage, None
-        stage = '搜索'
-        hits = []
-        for word in SAMPLES:
-            hits = list(sample(api,wd=word))
-            if hits:
-                break
-        best = stage
-        for title, key, _ in hits[:2]:
-            try:
-                stage = '详情'
-                name, _, playback = next(sample(api, ids=key))
-                if name != title:
-                    continue
-                if not playback:
-                    continue
-                stage = '播放清单'
-                best = stage
-                if playable(playback):
-                    return '通过', (title,key)
-            except SegmentError:
-                stage = best = '分片响应'
-            except Exception:
-                continue
-        stage = best if best != "搜索" else stage
+            return '分类',None
     except Exception:
-        pass
-    return stage, None
+        return '分类',None
+    return check_titles(api,metrics)
+
+
+def identity(api):
+    parts = url.urlsplit(api.strip())
+    if parts.scheme in ('http','https') and parts.hostname and parts.port in (None,443 if parts.scheme=='https' else 80) and not parts.query and not parts.fragment and parts.username is None:
+        return 'https://'+parts.hostname+parts.path.rstrip('/')
+    return api.rstrip('/')
+
+
+def ranked(selected, metrics, records):
+    history = {v['address']:v for v in records.values()}
+    scores = {}
+    for key,api in selected.items():
+        h = history.get(hashlib.sha256(api.encode()).hexdigest(),{})
+        good = h.get('success',0)
+        stable = (good+1)/(good+h.get('failure',0)+2)
+        plays = h.get('play_success',0)
+        reliable = (plays+1)/(h.get('play_tests',0)+2)
+        m = metrics[key]
+        ms = m.get('list_ms',1000)
+        score = 40*reliable + 30*stable + 15/m.get('attempts',1) + 15/(1+ms/1000)
+        scores[key] = dict(score=round(score,3),list_ms=ms,attempts=m.get('attempts',1),
+                           play_rate=round(reliable,4),list_rate=round(stable,4))
+    order = sorted(selected,key=lambda k:(-scores[k]['score'],scores[k]['list_ms'],selected[k]))
+    return {k:selected[k] for k in order},{k:scores[k] for k in order}
 
 
 def choose(pool, results):
     seen, selected, counts = set(), {}, Counter()
     for (key, api), (stage, signature) in zip(pool.items(), results):
-        if signature and signature in seen:
-            stage = '同名同编号去重'
+        if signature and identity(api) in seen:
+            stage = '接口地址去重'
         elif signature:
             selected[key] = api
-            seen.add(signature)
+            seen.add(identity(api))
         counts[stage] += 1
     return selected, dict(counts)
 
@@ -363,25 +424,28 @@ def retain(upstream, old):
 
 def merged_config(base, full, labels):
     sites = dict(base['api_site'])
-    seen = set(labels) | {v['api'].rstrip('/') for v in sites.values()}
+    seen = {identity(a) for a in labels} | {identity(v['api']) for v in sites.values()}
     for key, row in config(full, labels)['api_site'].items():
-        if row['api'] in seen:
+        if identity(row['api']) in seen:
             continue
         while key in sites:
             key = 'extra_'+key
         sites[key] = row
-        seen.add(row['api'])
+        seen.add(identity(row['api']))
     return {**base, 'api_site':sites}
 
 
 def build(target, sources, full, labels, report, base):
     target.mkdir(exist_ok=True)
-    merged = merged_config(base,full,labels)
     previous_sites = load(target/'moontv.json')['api_site']
-    current = merged['api_site']
-    for key, row in previous_sites.items():
-        if key not in current and row['api'] not in {v['api'] for v in current.values()}:
-            current[key] = row
+    current = dict(base['api_site'])
+    for key,row in previous_sites.items():
+        if key in current and current[key]['api'] == row['api']:
+            continue
+        while key in current and current[key] != row:
+            key = 'extra_'+key
+        current[key] = row
+    merged = merged_config({**base,'api_site':current},full,labels)
     report.update(retained=len(base['api_site']), merged=len(merged['api_site']),
                   added=len(merged['api_site'])-len(base['api_site']))
     for name, cfg in [('moontv',merged),('full',merged),('merged',merged),
@@ -419,8 +483,11 @@ def main():
     previous = existing('recommended.json')
     prior_full = existing('checked.json')
     pool = {**previous, **prior_full}
-    for k, api in load('sources.json').items():
-        if api not in pool.values():
+    for k, api in list(existing('moontv.json').items())+list(load('sources.json').items()):
+        api = identity(api)
+        if API.fullmatch(api) and api not in pool.values():
+            while k in pool:
+                k = 'extra_'+k
             pool[k] = api
     try:
         upstream = decode58(fetch(REFERENCE)[0])
@@ -437,9 +504,13 @@ def main():
     for api in list(labels)+found:
         if api not in pool.values():
             pool['src'+hashlib.sha256(api.encode()).hexdigest()[:12]] = api
-    with futures.ThreadPoolExecutor(8) as workers:
-        results = list(workers.map(probe, pool.values()))
+    metrics = {k:{} for k in pool}
+    with futures.ThreadPoolExecutor(12) as workers:
+        results = list(workers.map(probe, pool.values(),metrics.values()))
     selected, full, counts = groups(pool,results)
+    path = DIST/'health.json'
+    records = load(path)['records'] if path.exists() else {}
+    selected, ranking = ranked(selected,metrics,records)
     status = {k:('推荐' if k in selected else '备用' if k in full else
                  '重复' if stage=='通过' else stage+'未通过')
               for k,(stage,_) in zip(pool,results)}
@@ -453,6 +524,7 @@ def main():
     print(dump({k:v for k,v in report.items() if k!='health'}))
     if (collect and not feeds) or not eligible(previous, selected) or not eligible(prior_full,full):
         raise SystemExit('验证结果不足，保留上次发布')
+    report['ranking'] = ranking
     if collect:
         prior = set(existing('moontv.json').values())
         current = {x['api'] for x in merged_config(base,full,labels)['api_site'].values()}
