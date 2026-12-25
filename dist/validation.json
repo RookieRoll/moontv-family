@@ -1,22 +1,21 @@
 {
-  "utc": "2026-12-25T01:50:01.110730+00:00",
-  "commit": "ba0b7045cad4315f686680fb9ccc6e9ecd373c86",
+  "utc": "2026-12-25T02:24:59.274053+00:00",
+  "commit": "4dd286d419410d8e55db3f1ae95037803f064cfc",
   "discovery": true,
-  "feeds": 40,
-  "candidates": 197,
+  "feeds": 38,
+  "candidates": 199,
   "results": {
-    "通过": 7,
-    "播放清单": 30,
-    "分片响应": 22,
-    "同名同编号去重": 29,
-    "分类": 78,
+    "通过": 18,
+    "播放清单": 57,
+    "分片响应": 12,
+    "分类": 81,
     "搜索": 31
   },
-  "recommended": 7,
-  "checked": 59,
+  "recommended": 18,
+  "checked": 87,
   "reference": 28,
-  "reference_full": 18,
-  "reference_recommended": 2,
+  "reference_full": 19,
+  "reference_recommended": 1,
   "health": {
     "family3": {
       "name": "360 资源",
@@ -30,10 +29,6 @@
       "name": "360zy.com",
       "status": "推荐"
     },
-    "src10ee9009c31a": {
-      "name": "iKun资源",
-      "status": "备用"
-    },
     "src68dd0e1f2a3e": {
       "name": "caiji.xgzyapi.com",
       "status": "推荐"
@@ -41,6 +36,18 @@
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "status": "推荐"
+    },
+    "src8e529b20899a": {
+      "name": "暴风资源",
+      "status": "备用"
+    },
+    "src41101a09aaed": {
+      "name": "lzizy8.com",
+      "status": "备用"
+    },
+    "src10ee9009c31a": {
+      "name": "iKun资源",
+      "status": "备用"
     },
     "srcb36cb234dc3d": {
       "name": "爱奇艺",
@@ -61,10 +68,6 @@
     "srccceade9413d9": {
       "name": "非凡资源",
       "status": "备用"
-    },
-    "src8e529b20899a": {
-      "name": "暴风资源",
-      "status": "推荐"
     },
     "src5c43ddcfd4d9": {
       "name": "新浪资源",
@@ -138,10 +141,6 @@
       "name": "jyzyapi.com",
       "status": "备用"
     },
-    "src41101a09aaed": {
-      "name": "lzizy8.com",
-      "status": "推荐"
-    },
     "src93e686dedef3": {
       "name": "mdzyapi.com",
       "status": "备用"
@@ -157,10 +156,6 @@
     "src339d67c00a43": {
       "name": "www.huyaapi.com",
       "status": "备用"
-    },
-    "src6366f2d68858": {
-      "name": "量子资源",
-      "status": "重复"
     },
     "src355e63213c4f": {
       "name": "api.dyttcj.com",
@@ -242,42 +237,6 @@
       "name": "xifanys.com",
       "status": "备用"
     },
-    "srcfe291fd8d754": {
-      "name": "豆瓣资源",
-      "status": "分类未通过"
-    },
-    "src361de0f46352": {
-      "name": "茅台资源",
-      "status": "搜索未通过"
-    },
-    "src31c573e633aa": {
-      "name": "卧龙资源",
-      "status": "分类未通过"
-    },
-    "srcd6abf09efcd4": {
-      "name": "猫眼资源",
-      "status": "分类未通过"
-    },
-    "src2d16563dc730": {
-      "name": "最大资源",
-      "status": "搜索未通过"
-    },
-    "srcbfa23ac81653": {
-      "name": "无尽资源",
-      "status": "搜索未通过"
-    },
-    "srca99acd4e73e5": {
-      "name": "旺旺资源",
-      "status": "分类未通过"
-    },
-    "src5a69484ce0ff": {
-      "name": "飘零资源",
-      "status": "分类未通过"
-    },
-    "src45de1a4dd824": {
-      "name": "艾旦影视",
-      "status": "分类未通过"
-    },
     "src3800a8080bec": {
       "name": "ffzy.tv",
       "status": "备用"
@@ -293,6 +252,282 @@
     "src6a4ad9b2e36e": {
       "name": "www.ikunzy.com",
       "status": "备用"
+    },
+    "dbzy.tv": {
+      "name": "豆瓣资源",
+      "status": "分类未通过"
+    },
+    "mtzy.me": {
+      "name": "茅台资源",
+      "status": "搜索未通过"
+    },
+    "wolongzyw.com": {
+      "name": "卧龙资源",
+      "status": "分类未通过"
+    },
+    "www.maoyanzy.com": {
+      "name": "猫眼资源",
+      "status": "分类未通过"
+    },
+    "cj.lzcaiji.com": {
+      "name": "量子资源",
+      "status": "备用"
+    },
+    "zuida.xyz": {
+      "name": "最大资源",
+      "status": "搜索未通过"
+    },
+    "wujinzy.me": {
+      "name": "无尽资源",
+      "status": "搜索未通过"
+    },
+    "api.wwzy.tv": {
+      "name": "旺旺资源",
+      "status": "分类未通过"
+    },
+    "p2100.net": {
+      "name": "飘零资源",
+      "status": "分类未通过"
+    },
+    "srcf4d225c71365": {
+      "name": "app.bfzyapi.com",
+      "status": "备用"
+    },
+    "srcd34ce5f81d49": {
+      "name": "bfzy2.tv",
+      "status": "备用"
+    },
+    "src4d199e2f9082": {
+      "name": "apibfzy.com",
+      "status": "备用"
+    },
+    "srcb74475fbe9f9": {
+      "name": "bf.xoxowin86cisyap.com",
+      "status": "备用"
+    },
+    "src28dafa13aca6": {
+      "name": "bfzy1.tv",
+      "status": "备用"
+    },
+    "src5673099f433c": {
+      "name": "by.bfzyapi.com",
+      "status": "备用"
+    },
+    "srcd784e93f2ce1": {
+      "name": "lzizy.net",
+      "status": "备用"
+    },
+    "src70b8aeb2b8d8": {
+      "name": "lzizy1.com",
+      "status": "备用"
+    },
+    "src60a38ddcd8e0": {
+      "name": "lzizy2.com",
+      "status": "备用"
+    },
+    "src0e684ef759f3": {
+      "name": "lzizy3.com",
+      "status": "备用"
+    },
+    "srcc5514b3da5d5": {
+      "name": "lzizy4.com",
+      "status": "备用"
+    },
+    "src53a50169879f": {
+      "name": "lzizy5.com",
+      "status": "备用"
+    },
+    "src7e1029c5fdff": {
+      "name": "lzzyapi.com",
+      "status": "备用"
+    },
+    "srccbfe860495b2": {
+      "name": "www.lzzy.tv",
+      "status": "备用"
+    },
+    "src45de1a4dd824": {
+      "name": "艾旦影视",
+      "status": "分类未通过"
+    },
+    "src48339e3f0391": {
+      "name": "360zy.net",
+      "status": "推荐"
+    },
+    "srcb88e9a7d64d1": {
+      "name": "360zy.tv",
+      "status": "推荐"
+    },
+    "srcf2c4fc42916f": {
+      "name": "360zy1.com",
+      "status": "推荐"
+    },
+    "src9e95ed36edec": {
+      "name": "360zy2.com",
+      "status": "推荐"
+    },
+    "srcf63e999b8f41": {
+      "name": "360zy3.com",
+      "status": "推荐"
+    },
+    "src020c84552853": {
+      "name": "360zy4.com",
+      "status": "推荐"
+    },
+    "srce2a87a0b8863": {
+      "name": "360zy5.com",
+      "status": "推荐"
+    },
+    "src574e8b608c54": {
+      "name": "360zy6.com",
+      "status": "推荐"
+    },
+    "src360183181d1e": {
+      "name": "360zy8.com",
+      "status": "推荐"
+    },
+    "src388ba5ac14cf": {
+      "name": "360zy9.com",
+      "status": "推荐"
+    },
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
+      "status": "推荐"
+    },
+    "srcb59d328ca213": {
+      "name": "dzzy.com",
+      "status": "推荐"
+    },
+    "src87a13adb5268": {
+      "name": "xiguazy.tv",
+      "status": "推荐"
+    }
+  },
+  "ranking": {
+    "family3": {
+      "score": 70.753,
+      "list_ms": 395,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.8333
+    },
+    "srcc60a55964952": {
+      "score": 69.675,
+      "list_ms": 232,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.75
+    },
+    "srce86eec9ebd28": {
+      "score": 68.523,
+      "list_ms": 760,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.8333
+    },
+    "src68dd0e1f2a3e": {
+      "score": 67.753,
+      "list_ms": 463,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.75
+    },
+    "family104": {
+      "score": 65.407,
+      "list_ms": 1774,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.8333
+    },
+    "src68104c9a3b7e": {
+      "score": 62.356,
+      "list_ms": 214,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srcb59d328ca213": {
+      "score": 61.583,
+      "list_ms": 295,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src020c84552853": {
+      "score": 60.359,
+      "list_ms": 448,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src360183181d1e": {
+      "score": 60.142,
+      "list_ms": 479,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srcf2c4fc42916f": {
+      "score": 60.0,
+      "list_ms": 500,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src574e8b608c54": {
+      "score": 59.231,
+      "list_ms": 625,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src48339e3f0391": {
+      "score": 58.865,
+      "list_ms": 692,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srce2a87a0b8863": {
+      "score": 58.787,
+      "list_ms": 707,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srcf63e999b8f41": {
+      "score": 58.757,
+      "list_ms": 713,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src388ba5ac14cf": {
+      "score": 58.686,
+      "list_ms": 727,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src9e95ed36edec": {
+      "score": 58.283,
+      "list_ms": 811,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "src87a13adb5268": {
+      "score": 57.953,
+      "list_ms": 886,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srcb88e9a7d64d1": {
+      "score": 57.422,
+      "list_ms": 1021,
+      "attempts": 1,
+      "play_rate": 0.5,
+      "list_rate": 0.5
     }
   },
   "discovery_stats": {
@@ -301,9 +536,9 @@
         "attempts": 8,
         "readable": 7,
         "feeds": 7,
-        "found": 334,
+        "found": 332,
         "unique": 90,
-        "duplicates": 244,
+        "duplicates": 242,
         "added": 0
       },
       "GitHub LibreTV": {
@@ -331,7 +566,7 @@
         "found": 224,
         "unique": 94,
         "duplicates": 130,
-        "added": 2
+        "added": 13
       },
       "Gitee 影视源": {
         "attempts": 1,
@@ -353,11 +588,11 @@
       },
       "GitHub 搜索 libretv-sources": {
         "attempts": 24,
-        "readable": 11,
-        "feeds": 11,
-        "found": 431,
+        "readable": 10,
+        "feeds": 10,
+        "found": 413,
         "unique": 1,
-        "duplicates": 430,
+        "duplicates": 412,
         "added": 0
       },
       "GitHub 搜索 moontv-source": {
@@ -379,26 +614,26 @@
         "added": 0
       },
       "GitHub 搜索 tvbox-config": {
-        "attempts": 22,
-        "readable": 6,
-        "feeds": 2,
-        "found": 6,
-        "unique": 0,
-        "duplicates": 6,
+        "attempts": 23,
+        "readable": 4,
+        "feeds": 1,
+        "found": 20,
+        "unique": 2,
+        "duplicates": 18,
         "added": 0
       }
     },
     "failed_searches": [],
-    "discovered": 197,
+    "discovered": 199,
     "new_candidates": 118,
-    "published_new": 2,
+    "published_new": 13,
     "other_additions": 0
   },
   "retained": 28,
-  "merged": 84,
-  "added": 56,
-  "sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
-  "full_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
-  "merged_sha256": "05af0b2d6730eb5364910ced3672c673ed2b961992665da10c512c78ba1f2d4e",
-  "recommended_sha256": "1c12132f347b76e47659bda43cba51aad38437429f78e0444e48d8f21ad8c0f9"
+  "merged": 97,
+  "added": 69,
+  "sha256": "93d1db4978f2f5bb45514307089026595104d761c0b25cd77bfb1b724acb917a",
+  "full_sha256": "93d1db4978f2f5bb45514307089026595104d761c0b25cd77bfb1b724acb917a",
+  "merged_sha256": "93d1db4978f2f5bb45514307089026595104d761c0b25cd77bfb1b724acb917a",
+  "recommended_sha256": "4d5ea52ef73ee9ce4a5fe9977d353f568984bb8414977f76fcf857a8b469a190"
 }
