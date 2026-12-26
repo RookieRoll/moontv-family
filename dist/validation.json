@@ -1,22 +1,26 @@
 {
-  "utc": "2026-12-25T23:34:53.264943+00:00",
-  "commit": "206ea46ef9d9a6bd4c1fbf897c384b2351a4a708",
-  "discovery": true,
-  "feeds": 38,
-  "candidates": 218,
+  "utc": "2026-12-26T23:00:29.346742+00:00",
+  "commit": "acdb1a4f839c1b0601dbee4bf16897f6f834554b",
+  "discovery": false,
+  "feeds": 0,
+  "candidates": 49,
   "results": {
-    "通过": 15,
-    "分类": 81,
-    "分片响应": 14,
-    "搜索": 41,
-    "播放清单": 67
+    "通过": 16,
+    "分片响应": 5,
+    "播放清单": 18,
+    "分类": 8,
+    "搜索": 2
   },
-  "recommended": 15,
+  "recommended": 16,
   "checked": 30,
   "reference": 28,
-  "reference_full": 10,
+  "reference_full": 12,
   "reference_recommended": 2,
   "health": {
+    "family3": {
+      "name": "360 资源",
+      "status": "推荐"
+    },
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "status": "推荐"
@@ -33,8 +37,16 @@
       "name": "dzzy.com",
       "status": "推荐"
     },
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
+      "status": "推荐"
+    },
     "src87a13adb5268": {
       "name": "xiguazy.tv",
+      "status": "推荐"
+    },
+    "srcf63e999b8f41": {
+      "name": "360zy3.com",
       "status": "推荐"
     },
     "src10ee9009c31a": {
@@ -45,20 +57,12 @@
       "name": "yhzy.cc",
       "status": "推荐"
     },
-    "src6a4ad9b2e36e": {
-      "name": "www.ikunzy.com",
-      "status": "备用"
-    },
-    "family3": {
-      "name": "360 资源",
+    "src9e95ed36edec": {
+      "name": "360zy2.com",
       "status": "推荐"
     },
-    "src68104c9a3b7e": {
-      "name": "caiji.360zy.com",
-      "status": "推荐"
-    },
-    "src388ba5ac14cf": {
-      "name": "360zy9.com",
+    "src574e8b608c54": {
+      "name": "360zy6.com",
       "status": "推荐"
     },
     "srce2a87a0b8863": {
@@ -69,389 +73,286 @@
       "name": "360zy8.com",
       "status": "推荐"
     },
-    "src9e95ed36edec": {
-      "name": "360zy2.com",
+    "src388ba5ac14cf": {
+      "name": "360zy9.com",
       "status": "推荐"
     },
-    "src574e8b608c54": {
-      "name": "360zy6.com",
+    "src6a4ad9b2e36e": {
+      "name": "www.ikunzy.com",
       "status": "推荐"
     },
-    "srcf63e999b8f41": {
-      "name": "360zy3.com",
-      "status": "推荐"
-    },
-    "srcfc4bc5d92b09": {
-      "name": "光速资源",
-      "status": "备用"
-    },
-    "src5c43ddcfd4d9": {
-      "name": "新浪资源",
+    "srccceade9413d9": {
+      "name": "非凡资源",
       "status": "备用"
     },
     "srce07039e4e832": {
       "name": "U酷影视",
       "status": "备用"
     },
-    "src3d5f0961d868": {
-      "name": "api.ukuapi.com",
-      "status": "备用"
-    },
-    "src1e24f6974f64": {
-      "name": "极速资源",
-      "status": "备用"
-    },
-    "srccceade9413d9": {
-      "name": "非凡资源",
+    "srcfc4bc5d92b09": {
+      "name": "光速资源",
       "status": "备用"
     },
     "src8014a71db8da": {
       "name": "金鹰点播",
       "status": "备用"
     },
-    "src790172e095ca": {
-      "name": "红牛资源",
-      "status": "备用"
-    },
-    "srcb7990671ab43": {
-      "name": "魔都动漫",
-      "status": "备用"
-    },
-    "src78d87e9dc610": {
-      "name": "ffzy4.tv",
-      "status": "备用"
-    },
-    "srcec9b4ff0a6f2": {
-      "name": "jisuzy.tv",
-      "status": "备用"
-    },
-    "src700ff3c85137": {
-      "name": "jszyapicj.com",
+    "src3d5f0961d868": {
+      "name": "api.ukuapi.com",
       "status": "备用"
     },
     "src339d67c00a43": {
       "name": "www.huyaapi.com",
       "status": "备用"
     },
-    "src669206549ca5": {
-      "name": "www.moduzy.com",
+    "src790172e095ca": {
+      "name": "红牛资源",
+      "status": "备用"
+    },
+    "src700ff3c85137": {
+      "name": "jszyapicj.com",
+      "status": "备用"
+    },
+    "srcec9b4ff0a6f2": {
+      "name": "jisuzy.tv",
+      "status": "备用"
+    },
+    "src844abbae184c": {
+      "name": "电影天堂",
+      "status": "备用"
+    },
+    "src6366f2d68858": {
+      "name": "量子资源",
+      "status": "备用"
+    },
+    "src8e529b20899a": {
+      "name": "暴风资源",
+      "status": "备用"
+    },
+    "srcbd3c0500399a": {
+      "name": "豪华资源",
+      "status": "备用"
+    },
+    "src59763684b36e": {
+      "name": "百度云zy",
       "status": "备用"
     }
   },
   "ranking": {
     "family3": {
-      "score": 83.193,
-      "list_ms": 256,
+      "score": 85.413,
+      "list_ms": 277,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.875
+      "play_rate": 0.8,
+      "list_rate": 0.8889
     },
     "srcc60a55964952": {
-      "score": 82.285,
-      "list_ms": 221,
+      "score": 85.288,
+      "list_ms": 193,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.8333
+      "play_rate": 0.8,
+      "list_rate": 0.8571
     },
     "src68dd0e1f2a3e": {
-      "score": 81.943,
-      "list_ms": 256,
+      "score": 84.351,
+      "list_ms": 289,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.8333
-    },
-    "family104": {
-      "score": 81.08,
-      "list_ms": 526,
-      "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.875
-    },
-    "srcb59d328ca213": {
-      "score": 79.958,
-      "list_ms": 204,
-      "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
+      "play_rate": 0.8,
+      "list_rate": 0.8571
     },
     "src68104c9a3b7e": {
-      "score": 79.685,
-      "list_ms": 231,
+      "score": 83.573,
+      "list_ms": 193,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "srcb59d328ca213": {
+      "score": 83.336,
+      "list_ms": 216,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "family104": {
+      "score": 83.288,
+      "list_ms": 559,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.8889
+    },
+    "src10ee9009c31a": {
+      "score": 79.745,
+      "list_ms": 225,
       "attempts": 1,
       "play_rate": 0.75,
       "list_rate": 0.75
     },
     "src87a13adb5268": {
-      "score": 75.894,
-      "list_ms": 787,
+      "score": 79.065,
+      "list_ms": 860,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
+      "play_rate": 0.8,
+      "list_rate": 0.8
     },
-    "srcf63e999b8f41": {
-      "score": 74.929,
-      "list_ms": 1019,
+    "src360183181d1e": {
+      "score": 78.583,
+      "list_ms": 978,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
-    },
-    "src10ee9009c31a": {
-      "score": 73.647,
-      "list_ms": 252,
-      "attempts": 1,
-      "play_rate": 0.6667,
-      "list_rate": 0.6667
+      "play_rate": 0.8,
+      "list_rate": 0.8
     },
     "src557985eab3b0": {
-      "score": 72.497,
-      "list_ms": 385,
-      "attempts": 1,
-      "play_rate": 0.6667,
-      "list_rate": 0.6667
-    },
-    "src9e95ed36edec": {
-      "score": 71.863,
-      "list_ms": 2438,
-      "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
-    },
-    "src574e8b608c54": {
-      "score": 71.247,
-      "list_ms": 3003,
+      "score": 78.291,
+      "list_ms": 390,
       "attempts": 1,
       "play_rate": 0.75,
       "list_rate": 0.75
     },
     "srce2a87a0b8863": {
-      "score": 71.013,
-      "list_ms": 3270,
+      "score": 78.133,
+      "list_ms": 1103,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
-    },
-    "src360183181d1e": {
-      "score": 70.186,
-      "list_ms": 4584,
-      "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
+      "play_rate": 0.8,
+      "list_rate": 0.8
     },
     "src388ba5ac14cf": {
-      "score": 70.045,
-      "list_ms": 4893,
+      "score": 77.919,
+      "list_ms": 1168,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "src9e95ed36edec": {
+      "score": 77.815,
+      "list_ms": 1201,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "src574e8b608c54": {
+      "score": 77.351,
+      "list_ms": 1362,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "srcf63e999b8f41": {
+      "score": 71.705,
+      "list_ms": 1237,
+      "attempts": 1,
+      "play_rate": 0.8,
+      "list_rate": 0.6
     },
     "src6a4ad9b2e36e": {
-      "score": 56.901,
-      "list_ms": 4486,
-      "attempts": 2,
-      "play_rate": 0.6667,
-      "list_rate": 0.6667
-    },
-    "src669206549ca5": {
-      "score": 55.656,
-      "list_ms": 1652,
+      "score": 63.546,
+      "list_ms": 1481,
       "attempts": 1,
       "play_rate": 0.5,
-      "list_rate": 0.5
+      "list_rate": 0.75
     },
-    "srccceade9413d9": {
-      "score": 54.626,
-      "list_ms": 418,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.8571
-    },
-    "srce07039e4e832": {
-      "score": 54.524,
-      "list_ms": 130,
-      "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
-    },
-    "srcb7990671ab43": {
-      "score": 54.522,
-      "list_ms": 432,
-      "attempts": 3,
+    "src6366f2d68858": {
+      "score": 54.771,
+      "list_ms": 824,
+      "attempts": 2,
       "play_rate": 0.3333,
       "list_rate": 0.8571
     },
     "srcfc4bc5d92b09": {
-      "score": 54.478,
-      "list_ms": 134,
+      "score": 52.24,
+      "list_ms": 193,
       "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
+      "play_rate": 0.2,
+      "list_rate": 0.8889
     },
     "src8014a71db8da": {
-      "score": 54.299,
-      "list_ms": 49,
+      "score": 52.184,
+      "list_ms": 83,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "src3d5f0961d868": {
+      "score": 52.177,
+      "list_ms": 199,
+      "attempts": 3,
+      "play_rate": 0.2,
+      "list_rate": 0.8889
+    },
+    "src844abbae184c": {
+      "score": 51.924,
+      "list_ms": 258,
       "attempts": 3,
       "play_rate": 0.5,
       "list_rate": 0.5
     },
-    "src5c43ddcfd4d9": {
-      "score": 54.148,
-      "list_ms": 163,
-      "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
-    },
-    "src3d5f0961d868": {
-      "score": 53.951,
-      "list_ms": 181,
-      "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
-    },
-    "src1e24f6974f64": {
-      "score": 53.799,
-      "list_ms": 87,
+    "src59763684b36e": {
+      "score": 51.83,
+      "list_ms": 268,
       "attempts": 3,
       "play_rate": 0.5,
       "list_rate": 0.5
     },
     "src339d67c00a43": {
-      "score": 53.112,
-      "list_ms": 144,
+      "score": 51.538,
+      "list_ms": 136,
       "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
     },
-    "src790172e095ca": {
-      "score": 52.987,
-      "list_ms": 155,
+    "srcbd3c0500399a": {
+      "score": 51.538,
+      "list_ms": 300,
       "attempts": 3,
       "play_rate": 0.5,
       "list_rate": 0.5
     },
     "src700ff3c85137": {
-      "score": 52.81,
-      "list_ms": 171,
+      "score": 51.099,
+      "list_ms": 175,
       "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "src8e529b20899a": {
+      "score": 51.073,
+      "list_ms": 527,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.875
     },
     "srcec9b4ff0a6f2": {
-      "score": 52.658,
-      "list_ms": 185,
+      "score": 51.056,
+      "list_ms": 179,
       "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
     },
-    "src78d87e9dc610": {
-      "score": 52.626,
-      "list_ms": 188,
+    "srccceade9413d9": {
+      "score": 50.971,
+      "list_ms": 543,
       "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
+      "play_rate": 0.25,
+      "list_rate": 0.875
+    },
+    "src790172e095ca": {
+      "score": 50.844,
+      "list_ms": 199,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "srce07039e4e832": {
+      "score": 50.836,
+      "list_ms": 343,
+      "attempts": 3,
+      "play_rate": 0.2,
+      "list_rate": 0.8889
     }
   },
-  "discovery_stats": {
-    "channels": {
-      "GitHub MoonTV": {
-        "attempts": 8,
-        "readable": 7,
-        "feeds": 7,
-        "found": 332,
-        "unique": 90,
-        "duplicates": 242,
-        "added": 6
-      },
-      "GitHub LibreTV": {
-        "attempts": 2,
-        "readable": 2,
-        "feeds": 2,
-        "found": 68,
-        "unique": 9,
-        "duplicates": 59,
-        "added": 0
-      },
-      "GitHub LunaTV": {
-        "attempts": 3,
-        "readable": 3,
-        "feeds": 3,
-        "found": 107,
-        "unique": 4,
-        "duplicates": 103,
-        "added": 0
-      },
-      "GitHub TVBox": {
-        "attempts": 8,
-        "readable": 5,
-        "feeds": 5,
-        "found": 224,
-        "unique": 94,
-        "duplicates": 130,
-        "added": 4
-      },
-      "Gitee 影视源": {
-        "attempts": 1,
-        "readable": 1,
-        "feeds": 1,
-        "found": 30,
-        "unique": 0,
-        "duplicates": 30,
-        "added": 0
-      },
-      "Gitee TVBox": {
-        "attempts": 5,
-        "readable": 5,
-        "feeds": 2,
-        "found": 2,
-        "unique": 0,
-        "duplicates": 2,
-        "added": 0
-      },
-      "GitHub 搜索 libretv-sources": {
-        "attempts": 24,
-        "readable": 10,
-        "feeds": 10,
-        "found": 387,
-        "unique": 1,
-        "duplicates": 386,
-        "added": 0
-      },
-      "GitHub 搜索 moontv-source": {
-        "attempts": 7,
-        "readable": 1,
-        "feeds": 1,
-        "found": 37,
-        "unique": 0,
-        "duplicates": 37,
-        "added": 0
-      },
-      "GitHub 搜索 lunatv-config": {
-        "attempts": 21,
-        "readable": 6,
-        "feeds": 6,
-        "found": 153,
-        "unique": 0,
-        "duplicates": 153,
-        "added": 0
-      },
-      "GitHub 搜索 tvbox-config": {
-        "attempts": 23,
-        "readable": 1,
-        "feeds": 1,
-        "found": 80,
-        "unique": 20,
-        "duplicates": 60,
-        "added": 0
-      }
-    },
-    "failed_searches": [],
-    "discovered": 218,
-    "new_candidates": 188,
-    "published_new": 10,
-    "other_additions": 0
-  },
   "merged": 30,
-  "sha256": "cb60770eec742ad1d9d4121cc136c97e4aae5d4178be78e80ea83c60e8227a90",
-  "full_sha256": "cb60770eec742ad1d9d4121cc136c97e4aae5d4178be78e80ea83c60e8227a90",
-  "merged_sha256": "cb60770eec742ad1d9d4121cc136c97e4aae5d4178be78e80ea83c60e8227a90",
-  "recommended_sha256": "44ce7516e2faeac51222b327860561c7f0a340a4091a4e8b616fea53c0be3f4b"
+  "sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
+  "full_sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
+  "merged_sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
+  "recommended_sha256": "04bb161d99fe691c54e6816a4c09897a0220e0c0b754953a255cc6e867e39cba"
 }
