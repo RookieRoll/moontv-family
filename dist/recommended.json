@@ -13,13 +13,13 @@
       "name": "caiji.xgzyapi.com",
       "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
     },
-    "src68104c9a3b7e": {
-      "name": "caiji.360zy.com",
-      "api": "https://caiji.360zy.com/api.php/provide/vod"
-    },
     "srcb59d328ca213": {
       "name": "dzzy.com",
       "api": "https://dzzy.com/api.php/provide/vod"
+    },
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
+      "api": "https://caiji.360zy.com/api.php/provide/vod"
     },
     "family104": {
       "name": "api.changzhang.tv",
@@ -29,17 +29,13 @@
       "name": "iKun资源",
       "api": "https://ikunzyapi.com/api.php/provide/vod"
     },
-    "src87a13adb5268": {
-      "name": "xiguazy.tv",
-      "api": "https://xiguazy.tv/api.php/provide/vod"
-    },
-    "src360183181d1e": {
-      "name": "360zy8.com",
-      "api": "https://360zy8.com/api.php/provide/vod"
-    },
     "src557985eab3b0": {
       "name": "yhzy.cc",
       "api": "https://yhzy.cc/api.php/provide/vod"
+    },
+    "src87a13adb5268": {
+      "name": "xiguazy.tv",
+      "api": "https://xiguazy.tv/api.php/provide/vod"
     },
     "srce2a87a0b8863": {
       "name": "360zy5.com",
@@ -52,6 +48,10 @@
     "src9e95ed36edec": {
       "name": "360zy2.com",
       "api": "https://360zy2.com/api.php/provide/vod"
+    },
+    "src360183181d1e": {
+      "name": "360zy8.com",
+      "api": "https://360zy8.com/api.php/provide/vod"
     },
     "src574e8b608c54": {
       "name": "360zy6.com",

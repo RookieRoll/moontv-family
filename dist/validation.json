@@ -1,20 +1,20 @@
 {
-  "utc": "2026-12-26T23:00:29.346742+00:00",
-  "commit": "acdb1a4f839c1b0601dbee4bf16897f6f834554b",
+  "utc": "2026-12-27T23:14:57.571689+00:00",
+  "commit": "dda796e7a1aa23fe6dfebef0c63b305ae5b59a49",
   "discovery": false,
   "feeds": 0,
-  "candidates": 49,
+  "candidates": 47,
   "results": {
     "通过": 16,
-    "分片响应": 5,
-    "播放清单": 18,
-    "分类": 8,
-    "搜索": 2
+    "播放清单": 17,
+    "分片响应": 4,
+    "分类": 7,
+    "搜索": 3
   },
   "recommended": 16,
   "checked": 30,
   "reference": 28,
-  "reference_full": 12,
+  "reference_full": 13,
   "reference_recommended": 2,
   "health": {
     "family3": {
@@ -29,32 +29,40 @@
       "name": "caiji.xgzyapi.com",
       "status": "推荐"
     },
-    "family104": {
-      "name": "api.changzhang.tv",
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
       "status": "推荐"
     },
     "srcb59d328ca213": {
       "name": "dzzy.com",
       "status": "推荐"
     },
-    "src68104c9a3b7e": {
-      "name": "caiji.360zy.com",
-      "status": "推荐"
-    },
-    "src87a13adb5268": {
-      "name": "xiguazy.tv",
-      "status": "推荐"
-    },
-    "srcf63e999b8f41": {
-      "name": "360zy3.com",
+    "family104": {
+      "name": "api.changzhang.tv",
       "status": "推荐"
     },
     "src10ee9009c31a": {
       "name": "iKun资源",
       "status": "推荐"
     },
+    "src87a13adb5268": {
+      "name": "xiguazy.tv",
+      "status": "推荐"
+    },
+    "src360183181d1e": {
+      "name": "360zy8.com",
+      "status": "推荐"
+    },
     "src557985eab3b0": {
       "name": "yhzy.cc",
+      "status": "推荐"
+    },
+    "srce2a87a0b8863": {
+      "name": "360zy5.com",
+      "status": "推荐"
+    },
+    "src388ba5ac14cf": {
+      "name": "360zy9.com",
       "status": "推荐"
     },
     "src9e95ed36edec": {
@@ -65,29 +73,13 @@
       "name": "360zy6.com",
       "status": "推荐"
     },
-    "srce2a87a0b8863": {
-      "name": "360zy5.com",
-      "status": "推荐"
-    },
-    "src360183181d1e": {
-      "name": "360zy8.com",
-      "status": "推荐"
-    },
-    "src388ba5ac14cf": {
-      "name": "360zy9.com",
+    "srcf63e999b8f41": {
+      "name": "360zy3.com",
       "status": "推荐"
     },
     "src6a4ad9b2e36e": {
       "name": "www.ikunzy.com",
       "status": "推荐"
-    },
-    "srccceade9413d9": {
-      "name": "非凡资源",
-      "status": "备用"
-    },
-    "srce07039e4e832": {
-      "name": "U酷影视",
-      "status": "备用"
     },
     "srcfc4bc5d92b09": {
       "name": "光速资源",
@@ -97,16 +89,20 @@
       "name": "金鹰点播",
       "status": "备用"
     },
-    "src3d5f0961d868": {
-      "name": "api.ukuapi.com",
+    "src844abbae184c": {
+      "name": "电影天堂",
+      "status": "备用"
+    },
+    "src59763684b36e": {
+      "name": "百度云zy",
       "status": "备用"
     },
     "src339d67c00a43": {
       "name": "www.huyaapi.com",
       "status": "备用"
     },
-    "src790172e095ca": {
-      "name": "红牛资源",
+    "srcbd3c0500399a": {
+      "name": "豪华资源",
       "status": "备用"
     },
     "src700ff3c85137": {
@@ -117,242 +113,246 @@
       "name": "jisuzy.tv",
       "status": "备用"
     },
-    "src844abbae184c": {
-      "name": "电影天堂",
+    "src790172e095ca": {
+      "name": "红牛资源",
       "status": "备用"
     },
-    "src6366f2d68858": {
-      "name": "量子资源",
+    "srce07039e4e832": {
+      "name": "U酷影视",
       "status": "备用"
     },
-    "src8e529b20899a": {
-      "name": "暴风资源",
+    "src1e24f6974f64": {
+      "name": "极速资源",
       "status": "备用"
     },
-    "srcbd3c0500399a": {
-      "name": "豪华资源",
+    "src5ffb6e9a093b": {
+      "name": "魔都资源",
       "status": "备用"
     },
-    "src59763684b36e": {
-      "name": "百度云zy",
+    "src5c43ddcfd4d9": {
+      "name": "新浪资源",
+      "status": "备用"
+    },
+    "srcb7990671ab43": {
+      "name": "魔都动漫",
       "status": "备用"
     }
   },
   "ranking": {
     "family3": {
-      "score": 85.413,
-      "list_ms": 277,
+      "score": 87.191,
+      "list_ms": 265,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8889
+      "play_rate": 0.8333,
+      "list_rate": 0.9
     },
     "srcc60a55964952": {
-      "score": 85.288,
-      "list_ms": 193,
+      "score": 87.115,
+      "list_ms": 197,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8571
+      "play_rate": 0.8333,
+      "list_rate": 0.875
     },
     "src68dd0e1f2a3e": {
-      "score": 84.351,
-      "list_ms": 289,
+      "score": 86.441,
+      "list_ms": 265,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8571
-    },
-    "src68104c9a3b7e": {
-      "score": 83.573,
-      "list_ms": 193,
-      "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.875
     },
     "srcb59d328ca213": {
-      "score": 83.336,
-      "list_ms": 216,
+      "score": 85.771,
+      "list_ms": 206,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
+    },
+    "src68104c9a3b7e": {
+      "score": 85.286,
+      "list_ms": 255,
+      "attempts": 1,
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "family104": {
-      "score": 83.288,
-      "list_ms": 559,
+      "score": 84.075,
+      "list_ms": 716,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8889
+      "play_rate": 0.8333,
+      "list_rate": 0.9
     },
     "src10ee9009c31a": {
-      "score": 79.745,
-      "list_ms": 225,
-      "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
-    },
-    "src87a13adb5268": {
-      "score": 79.065,
-      "list_ms": 860,
-      "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
-    },
-    "src360183181d1e": {
-      "score": 78.583,
-      "list_ms": 978,
+      "score": 83.305,
+      "list_ms": 219,
       "attempts": 1,
       "play_rate": 0.8,
       "list_rate": 0.8
     },
     "src557985eab3b0": {
-      "score": 78.291,
-      "list_ms": 390,
+      "score": 82.144,
+      "list_ms": 346,
       "attempts": 1,
-      "play_rate": 0.75,
-      "list_rate": 0.75
+      "play_rate": 0.8,
+      "list_rate": 0.8
+    },
+    "src87a13adb5268": {
+      "score": 80.975,
+      "list_ms": 963,
+      "attempts": 1,
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "srce2a87a0b8863": {
-      "score": 78.133,
-      "list_ms": 1103,
+      "score": 78.937,
+      "list_ms": 1677,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "src388ba5ac14cf": {
-      "score": 77.919,
-      "list_ms": 1168,
+      "score": 78.261,
+      "list_ms": 2044,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "src9e95ed36edec": {
-      "score": 77.815,
-      "list_ms": 1201,
+      "score": 77.995,
+      "list_ms": 2218,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
+    },
+    "src360183181d1e": {
+      "score": 77.798,
+      "list_ms": 2360,
+      "attempts": 1,
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "src574e8b608c54": {
-      "score": 77.351,
-      "list_ms": 1362,
+      "score": 77.286,
+      "list_ms": 2795,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.8
+      "play_rate": 0.8333,
+      "list_rate": 0.8333
     },
     "srcf63e999b8f41": {
-      "score": 71.705,
-      "list_ms": 1237,
+      "score": 75.063,
+      "list_ms": 1229,
       "attempts": 1,
-      "play_rate": 0.8,
-      "list_rate": 0.6
+      "play_rate": 0.8333,
+      "list_rate": 0.6667
     },
     "src6a4ad9b2e36e": {
-      "score": 63.546,
-      "list_ms": 1481,
+      "score": 69.919,
+      "list_ms": 1168,
       "attempts": 1,
-      "play_rate": 0.5,
-      "list_rate": 0.75
+      "play_rate": 0.6,
+      "list_rate": 0.8
     },
-    "src6366f2d68858": {
-      "score": 54.771,
-      "list_ms": 824,
-      "attempts": 2,
-      "play_rate": 0.3333,
-      "list_rate": 0.8571
-    },
-    "srcfc4bc5d92b09": {
-      "score": 52.24,
-      "list_ms": 193,
+    "src5c43ddcfd4d9": {
+      "score": 52.883,
+      "list_ms": 135,
       "attempts": 3,
       "play_rate": 0.2,
       "list_rate": 0.8889
-    },
-    "src8014a71db8da": {
-      "score": 52.184,
-      "list_ms": 83,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.6667
-    },
-    "src3d5f0961d868": {
-      "score": 52.177,
-      "list_ms": 199,
-      "attempts": 3,
-      "play_rate": 0.2,
-      "list_rate": 0.8889
-    },
-    "src844abbae184c": {
-      "score": 51.924,
-      "list_ms": 258,
-      "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
-    },
-    "src59763684b36e": {
-      "score": 51.83,
-      "list_ms": 268,
-      "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
-    },
-    "src339d67c00a43": {
-      "score": 51.538,
-      "list_ms": 136,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.6667
-    },
-    "srcbd3c0500399a": {
-      "score": 51.538,
-      "list_ms": 300,
-      "attempts": 3,
-      "play_rate": 0.5,
-      "list_rate": 0.5
-    },
-    "src700ff3c85137": {
-      "score": 51.099,
-      "list_ms": 175,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.6667
-    },
-    "src8e529b20899a": {
-      "score": 51.073,
-      "list_ms": 527,
-      "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
-    },
-    "srcec9b4ff0a6f2": {
-      "score": 51.056,
-      "list_ms": 179,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.6667
-    },
-    "srccceade9413d9": {
-      "score": 50.971,
-      "list_ms": 543,
-      "attempts": 3,
-      "play_rate": 0.25,
-      "list_rate": 0.875
-    },
-    "src790172e095ca": {
-      "score": 50.844,
-      "list_ms": 199,
-      "attempts": 3,
-      "play_rate": 0.3333,
-      "list_rate": 0.6667
     },
     "srce07039e4e832": {
-      "score": 50.836,
-      "list_ms": 343,
+      "score": 52.144,
+      "list_ms": 113,
       "attempts": 3,
-      "play_rate": 0.2,
-      "list_rate": 0.8889
+      "play_rate": 0.1667,
+      "list_rate": 0.9
+    },
+    "srcfc4bc5d92b09": {
+      "score": 51.825,
+      "list_ms": 140,
+      "attempts": 3,
+      "play_rate": 0.1667,
+      "list_rate": 0.9
+    },
+    "src1e24f6974f64": {
+      "score": 51.209,
+      "list_ms": 165,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "src8014a71db8da": {
+      "score": 50.845,
+      "list_ms": 124,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.75
+    },
+    "src844abbae184c": {
+      "score": 50.578,
+      "list_ms": 225,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "src339d67c00a43": {
+      "score": 50.42,
+      "list_ms": 161,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.75
+    },
+    "srcec9b4ff0a6f2": {
+      "score": 50.387,
+      "list_ms": 164,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.75
+    },
+    "src700ff3c85137": {
+      "score": 50.137,
+      "list_ms": 187,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.75
+    },
+    "src59763684b36e": {
+      "score": 50.089,
+      "list_ms": 276,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
+    },
+    "src790172e095ca": {
+      "score": 50.063,
+      "list_ms": 194,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.75
+    },
+    "srcb7990671ab43": {
+      "score": 50.037,
+      "list_ms": 707,
+      "attempts": 3,
+      "play_rate": 0.25,
+      "list_rate": 0.875
+    },
+    "src5ffb6e9a093b": {
+      "score": 49.96,
+      "list_ms": 506,
+      "attempts": 3,
+      "play_rate": 0.5,
+      "list_rate": 0.5
+    },
+    "srcbd3c0500399a": {
+      "score": 49.819,
+      "list_ms": 306,
+      "attempts": 3,
+      "play_rate": 0.3333,
+      "list_rate": 0.6667
     }
   },
   "merged": 30,
-  "sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
-  "full_sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
-  "merged_sha256": "dd30c09f95b54231ed293d0b4a160381f6db4f9b581bf4050ad205b8450f51b7",
-  "recommended_sha256": "04bb161d99fe691c54e6816a4c09897a0220e0c0b754953a255cc6e867e39cba"
+  "sha256": "b79ec90fcd0604644d07f5fe0b38155dc07471f05cd5ec1cff4e2fd5c33387e8",
+  "full_sha256": "b79ec90fcd0604644d07f5fe0b38155dc07471f05cd5ec1cff4e2fd5c33387e8",
+  "merged_sha256": "b79ec90fcd0604644d07f5fe0b38155dc07471f05cd5ec1cff4e2fd5c33387e8",
+  "recommended_sha256": "253d47cef57daa7c237539459645903b7468a39a781b828184ac3865cb01825b"
 }
