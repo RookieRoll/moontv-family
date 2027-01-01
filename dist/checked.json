@@ -1,6 +1,10 @@
 {
   "cache_time": 3600,
   "api_site": {
+    "srcb59d328ca213": {
+      "name": "dzzy.com",
+      "api": "https://dzzy.com/api.php/provide/vod"
+    },
     "srcc60a55964952": {
       "name": "cdn.dzzyapi.com",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
@@ -9,9 +13,9 @@
       "name": "360 资源",
       "api": "https://360zyzz.com/api.php/provide/vod"
     },
-    "srcb59d328ca213": {
-      "name": "dzzy.com",
-      "api": "https://dzzy.com/api.php/provide/vod"
+    "src68104c9a3b7e": {
+      "name": "caiji.360zy.com",
+      "api": "https://caiji.360zy.com/api.php/provide/vod"
     },
     "src10ee9009c31a": {
       "name": "iKun资源",
@@ -25,13 +29,21 @@
       "name": "api.changzhang.tv",
       "api": "https://api.changzhang.tv/api.php/provide/vod"
     },
-    "src68104c9a3b7e": {
-      "name": "caiji.360zy.com",
-      "api": "https://caiji.360zy.com/api.php/provide/vod"
+    "src9e95ed36edec": {
+      "name": "360zy2.com",
+      "api": "https://360zy2.com/api.php/provide/vod"
     },
-    "srce2a87a0b8863": {
-      "name": "360zy5.com",
-      "api": "https://360zy5.com/api.php/provide/vod"
+    "src557985eab3b0": {
+      "name": "yhzy.cc",
+      "api": "https://yhzy.cc/api.php/provide/vod"
+    },
+    "src574e8b608c54": {
+      "name": "360zy6.com",
+      "api": "https://360zy6.com/api.php/provide/vod"
+    },
+    "src87a13adb5268": {
+      "name": "xiguazy.tv",
+      "api": "https://xiguazy.tv/api.php/provide/vod"
     },
     "src360183181d1e": {
       "name": "360zy8.com",
@@ -41,21 +53,9 @@
       "name": "360zy9.com",
       "api": "https://360zy9.com/api.php/provide/vod"
     },
-    "src557985eab3b0": {
-      "name": "yhzy.cc",
-      "api": "https://yhzy.cc/api.php/provide/vod"
-    },
-    "src87a13adb5268": {
-      "name": "xiguazy.tv",
-      "api": "https://xiguazy.tv/api.php/provide/vod"
-    },
-    "src574e8b608c54": {
-      "name": "360zy6.com",
-      "api": "https://360zy6.com/api.php/provide/vod"
-    },
-    "src9e95ed36edec": {
-      "name": "360zy2.com",
-      "api": "https://360zy2.com/api.php/provide/vod"
+    "srce2a87a0b8863": {
+      "name": "360zy5.com",
+      "api": "https://360zy5.com/api.php/provide/vod"
     },
     "srcf63e999b8f41": {
       "name": "360zy3.com",
@@ -65,61 +65,61 @@
       "name": "www.ikunzy.com",
       "api": "https://www.ikunzy.com/api.php/provide/vod"
     },
-    "src6366f2d68858": {
-      "name": "量子资源",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
+    "srcb7990671ab43": {
+      "name": "魔都动漫",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod"
     },
     "src5ffb6e9a093b": {
       "name": "魔都资源",
       "api": "https://www.mdzyapi.com/api.php/provide/vod"
     },
-    "srcb7990671ab43": {
-      "name": "魔都动漫",
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod"
-    },
-    "srce07039e4e832": {
-      "name": "U酷影视",
-      "api": "https://api.ukuapi88.com/api.php/provide/vod"
-    },
-    "srcfc4bc5d92b09": {
-      "name": "光速资源",
-      "api": "https://api.guangsuapi.com/api.php/provide/vod"
+    "src6366f2d68858": {
+      "name": "量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
     },
     "src8014a71db8da": {
       "name": "金鹰点播",
       "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
     },
-    "src790172e095ca": {
-      "name": "红牛资源",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod"
-    },
-    "src339d67c00a43": {
-      "name": "www.huyaapi.com",
-      "api": "https://www.huyaapi.com/api.php/provide/vod"
-    },
-    "src844abbae184c": {
-      "name": "电影天堂",
-      "api": "https://caiji.dyttzyapi.com/api.php/provide/vod"
-    },
-    "src8e529b20899a": {
-      "name": "暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod"
-    },
-    "src5c43ddcfd4d9": {
-      "name": "新浪资源",
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod"
-    },
-    "src59763684b36e": {
-      "name": "百度云zy",
-      "api": "https://api.apibdzy.com/api.php/provide/vod"
+    "srcfc4bc5d92b09": {
+      "name": "光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod"
     },
     "src1e24f6974f64": {
       "name": "极速资源",
       "api": "https://jszyapi.com/api.php/provide/vod"
     },
-    "src6a2f55963674": {
-      "name": "速播资源",
-      "api": "https://subocaiji.com/api.php/provide/vod"
+    "src5c43ddcfd4d9": {
+      "name": "新浪资源",
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod"
+    },
+    "src339d67c00a43": {
+      "name": "www.huyaapi.com",
+      "api": "https://www.huyaapi.com/api.php/provide/vod"
+    },
+    "src790172e095ca": {
+      "name": "红牛资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod"
+    },
+    "src844abbae184c": {
+      "name": "电影天堂",
+      "api": "https://caiji.dyttzyapi.com/api.php/provide/vod"
+    },
+    "srcbd3c0500399a": {
+      "name": "豪华资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod"
+    },
+    "src59763684b36e": {
+      "name": "百度云zy",
+      "api": "https://api.apibdzy.com/api.php/provide/vod"
+    },
+    "srce07039e4e832": {
+      "name": "U酷影视",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod"
+    },
+    "src8e529b20899a": {
+      "name": "暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod"
     }
   },
   "custom_category": []
