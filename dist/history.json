@@ -1,5 +1,462 @@
 [
   {
+    "utc": "2027-01-02T00:56:08.475482+00:00",
+    "commit": "68fc47bf8d02f70fb6ebfcd465ef583db7e84d8a",
+    "discovery": true,
+    "feeds": 39,
+    "candidates": 209,
+    "results": {
+      "通过": 26,
+      "播放清单": 64,
+      "分片响应": 8,
+      "分类": 77,
+      "搜索": 34
+    },
+    "recommended": 26,
+    "checked": 30,
+    "reference": 28,
+    "reference_full": 6,
+    "reference_recommended": 4,
+    "health": {
+      "srcb59d328ca213": {
+        "name": "dzzy.com",
+        "status": "推荐"
+      },
+      "srcc60a55964952": {
+        "name": "cdn.dzzyapi.com",
+        "status": "推荐"
+      },
+      "family3": {
+        "name": "360 资源",
+        "status": "推荐"
+      },
+      "src68104c9a3b7e": {
+        "name": "caiji.360zy.com",
+        "status": "推荐"
+      },
+      "src10ee9009c31a": {
+        "name": "iKun资源",
+        "status": "备用"
+      },
+      "src68dd0e1f2a3e": {
+        "name": "caiji.xgzyapi.com",
+        "status": "推荐"
+      },
+      "family104": {
+        "name": "api.changzhang.tv",
+        "status": "推荐"
+      },
+      "src9e95ed36edec": {
+        "name": "360zy2.com",
+        "status": "推荐"
+      },
+      "src557985eab3b0": {
+        "name": "yhzy.cc",
+        "status": "推荐"
+      },
+      "src574e8b608c54": {
+        "name": "360zy6.com",
+        "status": "推荐"
+      },
+      "src87a13adb5268": {
+        "name": "xiguazy.tv",
+        "status": "推荐"
+      },
+      "src360183181d1e": {
+        "name": "360zy8.com",
+        "status": "推荐"
+      },
+      "src388ba5ac14cf": {
+        "name": "360zy9.com",
+        "status": "推荐"
+      },
+      "srce2a87a0b8863": {
+        "name": "360zy5.com",
+        "status": "推荐"
+      },
+      "srcf63e999b8f41": {
+        "name": "360zy3.com",
+        "status": "推荐"
+      },
+      "src6a4ad9b2e36e": {
+        "name": "www.ikunzy.com",
+        "status": "推荐"
+      },
+      "srcb7990671ab43": {
+        "name": "魔都动漫",
+        "status": "推荐"
+      },
+      "src5ffb6e9a093b": {
+        "name": "魔都资源",
+        "status": "推荐"
+      },
+      "src6366f2d68858": {
+        "name": "量子资源",
+        "status": "备用"
+      },
+      "srcd6abf09efcd4": {
+        "name": "猫眼资源",
+        "status": "推荐"
+      },
+      "srce86eec9ebd28": {
+        "name": "360zy.com",
+        "status": "推荐"
+      },
+      "src48339e3f0391": {
+        "name": "360zy.net",
+        "status": "推荐"
+      },
+      "srcb88e9a7d64d1": {
+        "name": "360zy.tv",
+        "status": "推荐"
+      },
+      "srcf2c4fc42916f": {
+        "name": "360zy1.com",
+        "status": "推荐"
+      },
+      "src020c84552853": {
+        "name": "360zy4.com",
+        "status": "推荐"
+      },
+      "srcd34ce5f81d49": {
+        "name": "bfzy2.tv",
+        "status": "备用"
+      },
+      "srcd48b3a506f7b": {
+        "name": "cj.ffzyapi.com",
+        "status": "备用"
+      },
+      "srca44e55315346": {
+        "name": "maoyanzy.com",
+        "status": "推荐"
+      },
+      "src93e686dedef3": {
+        "name": "mdzyapi.com",
+        "status": "推荐"
+      },
+      "src669206549ca5": {
+        "name": "www.moduzy.com",
+        "status": "推荐"
+      }
+    },
+    "ranking": {
+      "srcc60a55964952": {
+        "score": 92.401,
+        "list_ms": 124,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9231
+      },
+      "family104": {
+        "score": 91.569,
+        "list_ms": 229,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9333
+      },
+      "srcb59d328ca213": {
+        "score": 91.381,
+        "list_ms": 177,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "family3": {
+        "score": 91.354,
+        "list_ms": 251,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9333
+      },
+      "src68dd0e1f2a3e": {
+        "score": 90.648,
+        "list_ms": 294,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9231
+      },
+      "src68104c9a3b7e": {
+        "score": 90.31,
+        "list_ms": 285,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "src557985eab3b0": {
+        "score": 87.572,
+        "list_ms": 567,
+        "attempts": 1,
+        "play_rate": 0.9,
+        "list_rate": 0.9
+      },
+      "src87a13adb5268": {
+        "score": 87.403,
+        "list_ms": 711,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "src388ba5ac14cf": {
+        "score": 86.293,
+        "list_ms": 959,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "srce2a87a0b8863": {
+        "score": 86.007,
+        "list_ms": 1035,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "src9e95ed36edec": {
+        "score": 85.975,
+        "list_ms": 1044,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "src360183181d1e": {
+        "score": 85.597,
+        "list_ms": 1155,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.9091
+      },
+      "src574e8b608c54": {
+        "score": 83.829,
+        "list_ms": 894,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.8182
+      },
+      "srcf63e999b8f41": {
+        "score": 83.191,
+        "list_ms": 1060,
+        "attempts": 1,
+        "play_rate": 0.9091,
+        "list_rate": 0.8182
+      },
+      "src6a4ad9b2e36e": {
+        "score": 82.418,
+        "list_ms": 782,
+        "attempts": 1,
+        "play_rate": 0.8,
+        "list_rate": 0.9
+      },
+      "srce86eec9ebd28": {
+        "score": 79.402,
+        "list_ms": 840,
+        "attempts": 1,
+        "play_rate": 0.75,
+        "list_rate": 0.875
+      },
+      "src020c84552853": {
+        "score": 75.922,
+        "list_ms": 781,
+        "attempts": 1,
+        "play_rate": 0.75,
+        "list_rate": 0.75
+      },
+      "src48339e3f0391": {
+        "score": 75.479,
+        "list_ms": 880,
+        "attempts": 1,
+        "play_rate": 0.75,
+        "list_rate": 0.75
+      },
+      "srcb88e9a7d64d1": {
+        "score": 75.445,
+        "list_ms": 888,
+        "attempts": 1,
+        "play_rate": 0.75,
+        "list_rate": 0.75
+      },
+      "srcf2c4fc42916f": {
+        "score": 75.244,
+        "list_ms": 937,
+        "attempts": 1,
+        "play_rate": 0.75,
+        "list_rate": 0.75
+      },
+      "src5ffb6e9a093b": {
+        "score": 68.435,
+        "list_ms": 418,
+        "attempts": 1,
+        "play_rate": 0.4286,
+        "list_rate": 0.8571
+      },
+      "srcb7990671ab43": {
+        "score": 66.378,
+        "list_ms": 449,
+        "attempts": 1,
+        "play_rate": 0.3333,
+        "list_rate": 0.9231
+      },
+      "srca44e55315346": {
+        "score": 61.728,
+        "list_ms": 279,
+        "attempts": 1,
+        "play_rate": 0.5,
+        "list_rate": 0.5
+      },
+      "src93e686dedef3": {
+        "score": 60.211,
+        "list_ms": 469,
+        "attempts": 1,
+        "play_rate": 0.5,
+        "list_rate": 0.5
+      },
+      "srcd6abf09efcd4": {
+        "score": 59.458,
+        "list_ms": 586,
+        "attempts": 1,
+        "play_rate": 0.5,
+        "list_rate": 0.5
+      },
+      "src669206549ca5": {
+        "score": 56.779,
+        "list_ms": 776,
+        "attempts": 1,
+        "play_rate": 0.3333,
+        "list_rate": 0.6667
+      },
+      "src10ee9009c31a": {
+        "score": 80.92,
+        "list_ms": 161,
+        "attempts": 3,
+        "play_rate": 0.9,
+        "list_rate": 0.9
+      },
+      "src6366f2d68858": {
+        "score": 61.567,
+        "list_ms": 751,
+        "attempts": 3,
+        "play_rate": 0.6,
+        "list_rate": 0.8
+      },
+      "srcd48b3a506f7b": {
+        "score": 53.887,
+        "list_ms": 187,
+        "attempts": 3,
+        "play_rate": 0.25,
+        "list_rate": 0.875
+      },
+      "srcd34ce5f81d49": {
+        "score": 53.455,
+        "list_ms": 229,
+        "attempts": 3,
+        "play_rate": 0.25,
+        "list_rate": 0.875
+      }
+    },
+    "discovery_stats": {
+      "channels": {
+        "GitHub MoonTV": {
+          "attempts": 8,
+          "readable": 7,
+          "feeds": 7,
+          "found": 334,
+          "unique": 90,
+          "duplicates": 244,
+          "added": 3
+        },
+        "GitHub LibreTV": {
+          "attempts": 2,
+          "readable": 2,
+          "feeds": 2,
+          "found": 68,
+          "unique": 9,
+          "duplicates": 59,
+          "added": 2
+        },
+        "GitHub LunaTV": {
+          "attempts": 3,
+          "readable": 3,
+          "feeds": 3,
+          "found": 108,
+          "unique": 4,
+          "duplicates": 104,
+          "added": 1
+        },
+        "GitHub TVBox": {
+          "attempts": 8,
+          "readable": 5,
+          "feeds": 5,
+          "found": 221,
+          "unique": 100,
+          "duplicates": 121,
+          "added": 5
+        },
+        "Gitee 影视源": {
+          "attempts": 1,
+          "readable": 1,
+          "feeds": 1,
+          "found": 30,
+          "unique": 0,
+          "duplicates": 30,
+          "added": 0
+        },
+        "Gitee TVBox": {
+          "attempts": 5,
+          "readable": 5,
+          "feeds": 2,
+          "found": 2,
+          "unique": 0,
+          "duplicates": 2,
+          "added": 0
+        },
+        "GitHub 搜索 libretv-sources": {
+          "attempts": 24,
+          "readable": 12,
+          "feeds": 11,
+          "found": 447,
+          "unique": 1,
+          "duplicates": 446,
+          "added": 0
+        },
+        "GitHub 搜索 moontv-source": {
+          "attempts": 7,
+          "readable": 1,
+          "feeds": 1,
+          "found": 37,
+          "unique": 0,
+          "duplicates": 37,
+          "added": 0
+        },
+        "GitHub 搜索 lunatv-config": {
+          "attempts": 21,
+          "readable": 6,
+          "feeds": 6,
+          "found": 153,
+          "unique": 0,
+          "duplicates": 153,
+          "added": 0
+        },
+        "GitHub 搜索 tvbox-config": {
+          "attempts": 23,
+          "readable": 1,
+          "feeds": 1,
+          "found": 60,
+          "unique": 3,
+          "duplicates": 57,
+          "added": 0
+        }
+      },
+      "failed_searches": [],
+      "discovered": 207,
+      "new_candidates": 179,
+      "published_new": 11,
+      "other_additions": 0
+    },
+    "merged": 30,
+    "sha256": "55c827fffb74770d886ce033d5b49537fe0034fece487421cc1f57bca2e16930",
+    "full_sha256": "55c827fffb74770d886ce033d5b49537fe0034fece487421cc1f57bca2e16930",
+    "merged_sha256": "55c827fffb74770d886ce033d5b49537fe0034fece487421cc1f57bca2e16930",
+    "recommended_sha256": "411f18ed7cce06814e9f79b59b9b32cf54419318736ede45c0e9b63e7a7c3f0a"
+  },
+  {
     "utc": "2027-01-01T00:56:33.492888+00:00",
     "commit": "6eed5db620819c8b4360c268c51a0203cd326384",
     "discovery": false,
